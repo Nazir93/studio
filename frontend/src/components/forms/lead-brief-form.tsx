@@ -11,6 +11,7 @@ import { z } from "zod";
 import { leadFormSchema } from "@/lib/schemas";
 import { PHONE, PHONE_RAW } from "@/lib/constants";
 import { PORTFOLIO_SECTORS } from "@/lib/portfolio-sectors";
+import { reachYandexGoal, YM_LEAD_SUBMIT_GOAL } from "@/lib/yandex-metrika";
 
 const contactFormSchema = leadFormSchema
   .extend({
@@ -118,12 +119,15 @@ export function LeadBriefForm({ sourceHint = null, onSuccess, variant = "modal" 
       });
       if (response.ok) {
         const result = await response.json();
-        if (result.redirectUrl) {
-          window.location.href = result.redirectUrl;
-          return;
-        }
-        if (variant === "page") setDone(true);
-        onSuccess?.();
+        const afterGoal = () => {
+          if (result.redirectUrl) {
+            window.location.href = result.redirectUrl;
+            return;
+          }
+          if (variant === "page") setDone(true);
+          onSuccess?.();
+        };
+        reachYandexGoal(YM_LEAD_SUBMIT_GOAL, afterGoal);
       } else {
         const err = await response.json().catch(() => ({})) as {
           error?: string;
