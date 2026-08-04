@@ -125,7 +125,7 @@ export function BannerSection() {
   const switchSoundRef = useRef<HTMLAudioElement | null>(null);
   const isFirstMountRef = useRef(true);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [visible, setVisible] = useState(true);
+  const [visible] = useState(true);
   const time = useCurrentTime();
   const active = SLIDES[activeIdx];
   const allowHeavyMedia = useIsDesktopLg();
