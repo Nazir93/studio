@@ -990,6 +990,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "Макеты адаптированы под мобильные устройства с использованием принципа mobile-first, что гарантирует корректное отображение контента на любом экране.\n\nТехническая реализация проекта была выполнена с нуля. Мы разработали оптимизированную вёрстку с акцентом на быструю загрузку страниц, реализовали плавную анимацию и переходы, интегрировали формы обратной связи и систему управления контентом, чтобы команда E-Consult могла самостоятельно обновлять материалы. Кодовая база построена с учётом масштабирования — это позволит в будущем безболезненно расширять функционал.",
     rightText2:
       "В итоге получился сайт, который органично сочетает строгую деловую эстетику и удобство для пользователя. Навигация интуитивна, ключевые услуги и преимущества представлены в сжатой и понятной форме, а адаптивный дизайн обеспечивает одинаково комфортный опыт на смартфонах, планшетах и компьютерах.\n\nНовый сайт стал для E-Consult не только имиджевым, но и функциональным инструментом, помогающим налаживать контакт с клиентами, повышать доверие и поддерживать профессиональный имидж компании. Разработка — веб-студия CODE1618.",
+    heroImage: "/portfolio/e-consult/pic-1.png",
     showcaseImage1: "/portfolio/e-consult/pic-1.png",
     showcaseImage2: "/portfolio/e-consult/pic-4.png",
     showcaseImage3: "/portfolio/e-consult/pic-5.png",
@@ -1202,7 +1203,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     sector: "corporate-soft",
     slug: "birzha",
     title: "Биржа: учёт товара от накладной до продажи с рейса",
-    tag: "Корпоративный софт · кабинеты · PWA",
+    tag: "Корпоративный портал · кабинеты · PWA",
     industry: "ОПТОВАЯ ТОРГОВЛЯ, СКЛАД, ЛОГИСТИКА, СВЕЖИЕ ОВОЩИ",
     type: "ВЕБ-ПЛАТФОРМА, API, РОЛИ, МОБИЛЬНЫЙ КАБИНЕТ ПРОДАВЦА",
     year: "2025—2026",
@@ -1298,6 +1299,11 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
 export function getCaseBySlug(slug: string, locale: Locale = "ru"): PortfolioCase | undefined {
   const found = PORTFOLIO_CASES.find((c) => c.slug === slug);
   return found ? localizePortfolioCase(found, locale) : undefined;
+}
+
+/** Новые кейсы первыми (в массиве данные хронологически — старые → новые) */
+export function getPortfolioCasesNewestFirst(): PortfolioCase[] {
+  return [...PORTFOLIO_CASES].reverse();
 }
 
 export function getPortfolioCases(locale: Locale = "ru"): PortfolioCase[] {

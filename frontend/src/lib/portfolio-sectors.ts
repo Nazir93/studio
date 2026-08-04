@@ -2,7 +2,7 @@
 
 export const PORTFOLIO_SECTORS = [
   { id: "web-services", label: "Web-сервисы" },
-  { id: "corporate-soft", label: "Корпоративный софт" },
+  { id: "corporate-soft", label: "Корпоративные порталы" },
   { id: "ux-ui", label: "UX/UI" },
   { id: "retail", label: "Ритейл" },
   { id: "mobile-apps", label: "Мобильные приложения" },

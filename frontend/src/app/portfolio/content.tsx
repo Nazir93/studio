@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import { PORTFOLIO_CASES } from "@/lib/portfolio-data";
+import { getPortfolioCasesNewestFirst } from "@/lib/portfolio-data";
 import { PortfolioSplit } from "@/components/portfolio/portfolio-split";
 import { PortfolioSectorTabs } from "@/components/portfolio/portfolio-sector-tabs";
 import type { PortfolioSectorId } from "@/lib/portfolio-sectors";
@@ -17,8 +17,9 @@ type Props = {
 
 export function PortfolioPageContent({ activeSector }: Props) {
   const filteredProjects = useMemo(() => {
-    if (!activeSector) return PORTFOLIO_CASES;
-    return PORTFOLIO_CASES.filter((p) => p.sector === activeSector);
+    const all = getPortfolioCasesNewestFirst();
+    if (!activeSector) return all;
+    return all.filter((p) => p.sector === activeSector);
   }, [activeSector]);
 
   const [visibleCount, setVisibleCount] = useState(CASES_PAGE_SIZE);

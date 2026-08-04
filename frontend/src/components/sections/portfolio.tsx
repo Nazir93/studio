@@ -2,7 +2,7 @@
 
 import { useRef, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { PORTFOLIO_CASES } from "@/lib/portfolio-data";
+import { getPortfolioCasesNewestFirst } from "@/lib/portfolio-data";
 import { useStickyHeaderPinned } from "@/lib/use-sticky-header-pinned";
 import { useIsDesktopLg } from "@/lib/use-is-desktop-lg";
 import { useTheme } from "@/lib/theme-context";
@@ -34,22 +34,23 @@ interface PortfolioTapeItem {
 }
 
 /**
- * Лента на главной: нужен визуал — heroVideo (ролик при наведении) или хотя бы heroImage.
- * Раньше отсекались только с картинкой — такие кейсы были на /portfolio, но не в ленте.
+ * Лента на главной: новые кейсы первыми.
+ * Нужен визуал — heroVideo (ролик при наведении) или хотя бы heroImage.
  */
-const PORTFOLIO_TAPE_ITEMS: PortfolioTapeItem[] = PORTFOLIO_CASES.filter(
-  (c) => Boolean(c.heroVideo || c.heroImage)
-).map((c) => ({
-  title: c.title,
-  subtitle: c.type,
-  tag: c.tag,
-  year: c.year,
-  area: c.area,
-  href: `/portfolio/${c.slug}`,
-  image: c.heroImage ?? null,
-  video: c.heroVideo ?? null,
-}));
+const PORTFOLIO_TAPE_ITEMS: PortfolioTapeItem[] = getPortfolioCasesNewestFirst()
+  .filter((c) => Boolean(c.heroVideo || c.heroImage))
+  .map((c) => ({
+    title: c.title,
+    subtitle: c.type,
+    tag: c.tag,
+    year: c.year,
+    area: c.area,
+    href: `/portfolio/${c.slug}`,
+    image: c.heroImage ?? null,
+    video: c.heroVideo ?? null,
+  }));
 
+/** Счётчик = все кейсы в ленте (у каждого есть heroImage/video) */
 const PORTFOLIO_TAPE_COUNT = PORTFOLIO_TAPE_ITEMS.length;
 
 function formatProjectCountLabel(count: number): string {

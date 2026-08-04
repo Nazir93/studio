@@ -46,7 +46,7 @@ export const ruMessages = {
   },
   sectors: {
     "web-services": "Web-сервисы",
-    "corporate-soft": "Корпоративный софт",
+    "corporate-soft": "Корпоративные порталы",
     "ux-ui": "UX/UI",
     retail: "Ритейл",
     "mobile-apps": "Мобильные приложения",

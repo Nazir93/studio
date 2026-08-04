@@ -48,7 +48,7 @@ export const enMessages = {
   },
   sectors: {
     "web-services": "Web services",
-    "corporate-soft": "Corporate software",
+    "corporate-soft": "Corporate portals",
     "ux-ui": "UX/UI",
     retail: "Retail",
     "mobile-apps": "Mobile apps",
