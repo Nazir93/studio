@@ -14,10 +14,17 @@ export function middleware(request: NextRequest) {
   }
 
   const { locale, pathname: internalPath } = stripLocalePrefix(pathname);
-  const url = request.nextUrl.clone();
 
   if (locale === "en" && pathname !== internalPath) {
+    const url = request.nextUrl.clone();
     url.pathname = internalPath;
+    /**
+     * За TLS-прокси (nginx) nextUrl часто https://localhost — rewrite на https
+     * к Node на :3000 даёт EPROTO / 500. Внутренний rewrite всегда по http.
+     */
+    if (url.protocol === "https:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
+      url.protocol = "http:";
+    }
     const response = NextResponse.rewrite(url);
     response.cookies.set(LOCALE_COOKIE, "en", { path: "/", sameSite: "lax" });
     response.headers.set("x-locale", "en");
