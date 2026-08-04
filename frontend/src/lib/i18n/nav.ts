@@ -53,7 +53,7 @@ export function getNavSections(locale: Locale): NavSection[] {
       items: [{ href: "/blog", label: n.blogStudio }],
     },
     {
-      label: locale === "en" ? "Contact" : "Связь",
+      label: "Связь",
       items: [
         { href: "/contacts", label: n.contacts },
         { href: "/brief?source=nav", label: n.discuss },

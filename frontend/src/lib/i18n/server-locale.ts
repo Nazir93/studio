@@ -1,15 +1,16 @@
 import { headers } from "next/headers";
-import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 
+/** EN отключён — всегда русский */
 export function getLocale(): Locale {
-  const locale = headers().get("x-locale");
-  return isLocale(locale) ? locale : DEFAULT_LOCALE;
+  void headers();
+  return DEFAULT_LOCALE;
 }
 
-export function getHtmlLang(locale: Locale = getLocale()): string {
-  return locale === "en" ? "en" : "ru";
+export function getHtmlLang(_locale?: Locale): string {
+  return "ru";
 }
 
-export function getOgLocale(locale: Locale = getLocale()): string {
-  return locale === "en" ? "en_US" : "ru_RU";
+export function getOgLocale(_locale?: Locale): string {
+  return "ru_RU";
 }

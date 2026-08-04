@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, stripLocalePrefix } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALE_COOKIE } from "@/lib/i18n/config";
+
+function stripEnPrefix(pathname: string): string | null {
+  if (pathname === "/en") return "/";
+  if (pathname.startsWith("/en/")) return pathname.slice(3) || "/";
+  return null;
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -13,21 +19,15 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const { locale, pathname: internalPath } = stripLocalePrefix(pathname);
-
-  if (locale === "en" && pathname !== internalPath) {
+  const withoutEn = stripEnPrefix(pathname);
+  if (withoutEn !== null) {
     const url = request.nextUrl.clone();
-    url.pathname = internalPath;
-    /**
-     * За TLS-прокси (nginx) nextUrl часто https://localhost — rewrite на https
-     * к Node на :3000 даёт EPROTO / 500. Внутренний rewrite всегда по http.
-     */
+    url.pathname = withoutEn;
     if (url.protocol === "https:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
       url.protocol = "http:";
     }
-    const response = NextResponse.rewrite(url);
-    response.cookies.set(LOCALE_COOKIE, "en", { path: "/", sameSite: "lax" });
-    response.headers.set("x-locale", "en");
+    const response = NextResponse.redirect(url, 308);
+    response.cookies.set(LOCALE_COOKIE, DEFAULT_LOCALE, { path: "/", sameSite: "lax" });
     return response;
   }
 

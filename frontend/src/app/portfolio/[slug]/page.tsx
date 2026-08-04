@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { getCaseBySlug, getAllCaseSlugs } from "@/lib/portfolio-data";
-import { getLocale } from "@/lib/i18n/server-locale";
 import { CaseContent } from "./content";
 
 interface Props {
@@ -14,11 +13,10 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params }: Props): Metadata {
-  const locale = getLocale();
-  const project = getCaseBySlug(params.slug, locale);
+  const project = getCaseBySlug(params.slug);
   if (!project) return {};
 
-  const path = locale === "en" ? `/en/portfolio/${project.slug}` : `/portfolio/${project.slug}`;
+  const path = `/portfolio/${project.slug}`;
 
   return {
     title: `${project.title} — ${project.type} | ${SITE_NAME}`,
@@ -34,8 +32,7 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 export default function CasePage({ params }: Props) {
-  const locale = getLocale();
-  const project = getCaseBySlug(params.slug, locale);
+  const project = getCaseBySlug(params.slug);
   if (!project) notFound();
 
   return <CaseContent project={project} />;

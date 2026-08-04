@@ -8,7 +8,6 @@ import { PHONE, PHONE_RAW, EMAIL, SITE_NAME, SOCIAL_LINKS } from "@/lib/constant
 import { WhatsAppGlyph, MaxMessengerIcon } from "@/components/ui/contact-channels-bar";
 import { getHeaderTopLinks, getNavSections } from "@/lib/i18n/nav";
 import { useLocale } from "@/lib/i18n/locale-context";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import {
   FONT_UI_MONO_NAV,
   FONT_UI_MONO_SECTION,
@@ -472,8 +471,6 @@ export function NavBar() {
               );
             })}
           </div>
-
-          <LanguageSwitcher className="ml-1 shrink-0" />
 
           {/* Theme toggle */}
           <button
