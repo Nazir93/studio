@@ -47,6 +47,7 @@ function BannerOfferCircle() {
           fill
           className="object-contain object-center p-0 opacity-[0.99] transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 200px, 260px"
+          priority
         />
         <span
           className="pointer-events-none absolute left-1/2 top-1/2 z-[2] flex aspect-square w-[54%] max-w-[7.25rem] min-w-[4.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black px-2 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] sm:min-w-[5rem] md:max-w-[8rem]"
@@ -81,33 +82,30 @@ function useCurrentTime() {
 }
 
 const lineVariants = {
-  hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 12 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      delay: 0.3 + i * 0.1,
-      duration: 0.5,
+      delay: 0.08 + i * 0.05,
+      duration: 0.35,
       ease: [0.22, 1, 0.36, 1],
     },
   }),
-  exit: { opacity: 0, y: -10, filter: "blur(4px)", transition: { duration: 0.2 } },
+  exit: { opacity: 0, y: -8, transition: { duration: 0.15 } },
 };
 
 const titleVariants = {
-  hidden: { opacity: 0, y: 50, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
     opacity: 0,
-    y: -40,
-    filter: "blur(10px)",
-    transition: { duration: 0.35 },
+    y: -12,
+    transition: { duration: 0.2 },
   },
 };
 
@@ -127,16 +125,11 @@ export function BannerSection() {
   const switchSoundRef = useRef<HTMLAudioElement | null>(null);
   const isFirstMountRef = useRef(true);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const time = useCurrentTime();
   const active = SLIDES[activeIdx];
   const allowHeavyMedia = useIsDesktopLg();
   const { isDark } = useTheme();
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 200);
-    return () => clearTimeout(t);
-  }, []);
 
   /** Предзагрузка маршрутов разделов — быстрее тап по вкладкам на мобильных */
   useEffect(() => {
@@ -196,7 +189,7 @@ export function BannerSection() {
       />
 
       {/* Нейросеть на canvas — как на /services/ai-automation */}
-      <NeuralNetworkCanvas />
+      {allowHeavyMedia ? <NeuralNetworkCanvas /> : null}
 
       {/* ===== CONTENT ===== */}
       <div className="relative z-[10] flex h-full min-h-0 flex-col justify-between">
@@ -269,9 +262,9 @@ export function BannerSection() {
 
         {/* ── MIDDLE: title + animated lines ── */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={visible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          initial={false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35 }}
           className={cn(
             "flex min-h-0 flex-1 flex-col justify-center pad-x-hero",
             !isDark &&

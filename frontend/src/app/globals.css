@@ -1,7 +1,6 @@
 /** JetBrains Mono без Google Fonts — шапка/навигация и `font-matrix` не падают в Courier при сбое сети */
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
-@import "@fontsource/jetbrains-mono/700.css";
 
 @tailwind base;
 @tailwind components;

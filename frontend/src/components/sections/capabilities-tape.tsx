@@ -12,8 +12,6 @@ import {
   capabilitiesHoverTitleColor,
   capabilitiesHoverTitleFilter,
   darkTitleCharShadow,
-  darkTitleFilter,
-  lightNeonFilter,
   lightNeonTitleChar,
 } from "@/lib/tape-hover-visual";
 import { TapeTitleLineSegments } from "@/lib/tape-title-chars";
@@ -435,11 +433,12 @@ function TapeCell({
             }`}
             style={{
               color: capabilitiesHoverTitleColor(hovered),
-              filter: hovered
-                ? capabilitiesHoverTitleFilter(true)
-                : isDark
-                  ? darkTitleFilter(false)
-                  : lightNeonFilter(false),
+              filter: hovered ? capabilitiesHoverTitleFilter(true) : "none",
+              textShadow: !hovered
+                ? isDark
+                  ? darkTitleCharShadow(false)
+                  : lightNeonTitleChar(false)
+                : undefined,
             }}
           >
             <TapeTitleLineSegments

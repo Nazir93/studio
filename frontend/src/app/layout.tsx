@@ -20,7 +20,7 @@ const akonyMain = localFont({
 
 const interBody = Inter({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
@@ -28,33 +28,38 @@ const interBody = Inter({
 /** Читабельный текст в разделе «Кейсы» (заголовки — по-прежнему AKONY / font-heading) */
 const montserratPortfolio = Montserrat({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-montserrat",
   display: "swap",
+  preload: false,
 });
 
 const blackOpsOne = localFont({
   src: [{ path: "../../public/fonts/BlackOpsOne.otf", weight: "400", style: "normal" }],
   variable: "--font-blackops",
   display: "swap",
+  preload: false,
 });
 
 const metalLord = localFont({
   src: [{ path: "../../public/fonts/MetalLord.otf", weight: "400", style: "normal" }],
   variable: "--font-metallord",
   display: "swap",
+  preload: false,
 });
 
 const redMolot = localFont({
   src: [{ path: "../../public/fonts/RedMolot.ttf", weight: "400", style: "normal" }],
   variable: "--font-redmolot",
   display: "swap",
+  preload: false,
 });
 
 const spriteGraffiti = localFont({
   src: [{ path: "../../public/fonts/SpriteGraffiti.woff2", weight: "400", style: "normal" }],
   variable: "--font-graffiti",
   display: "swap",
+  preload: false,
 });
 
 /** Единая конфигурация viewport — корректно на мобильных, notch, масштабирование */

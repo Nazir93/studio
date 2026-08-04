@@ -2,6 +2,7 @@
 
 import { useRef, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getPortfolioCasesNewestFirst } from "@/lib/portfolio-data";
 import { useStickyHeaderPinned } from "@/lib/use-sticky-header-pinned";
 import { useIsDesktopLg } from "@/lib/use-is-desktop-lg";
@@ -14,8 +15,6 @@ import {
   capabilitiesHoverTitleColor,
   capabilitiesHoverTitleFilter,
   darkTitleCharShadow,
-  darkTitleFilter,
-  lightNeonFilter,
   lightNeonTitleChar,
 } from "@/lib/tape-hover-visual";
 import { TapeTitleLineSegments } from "@/lib/tape-title-chars";
@@ -36,7 +35,13 @@ interface PortfolioTapeItem {
 /**
  * Лента на главной: новые кейсы первыми.
  * Нужен визуал — heroVideo (ролик при наведении) или хотя бы heroImage.
+ * WebP-постеры легче для LCP/SI (рядом с png после optimize-portfolio-heroes).
  */
+function tapePosterSrc(src: string | undefined): string | null {
+  if (!src) return null;
+  return src.replace(/\.(png|jpe?g)$/i, ".webp");
+}
+
 const PORTFOLIO_TAPE_ITEMS: PortfolioTapeItem[] = getPortfolioCasesNewestFirst()
   .filter((c) => Boolean(c.heroVideo || c.heroImage))
   .map((c) => ({
@@ -46,7 +51,7 @@ const PORTFOLIO_TAPE_ITEMS: PortfolioTapeItem[] = getPortfolioCasesNewestFirst()
     year: c.year,
     area: c.area,
     href: `/portfolio/${c.slug}`,
-    image: c.heroImage ?? null,
+    image: tapePosterSrc(c.heroImage) ?? c.heroImage ?? null,
     video: c.heroVideo ?? null,
   }));
 
@@ -148,11 +153,14 @@ function PortfolioCell({
         {effectiveVideo ? (
           <div className="h-full w-full" style={{ backgroundColor: "var(--bg)" }} />
         ) : image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={image}
             alt=""
-            className="h-full w-full object-cover opacity-50 transition-all duration-700 group-hover:opacity-70 group-hover:scale-[1.03]"
+            fill
+            className="object-cover opacity-50 transition-all duration-700 group-hover:opacity-70 group-hover:scale-[1.03]"
+            sizes="(max-width: 1024px) 50vw, 22vw"
+            quality={60}
+            loading="lazy"
           />
         ) : (
           <div className="h-full w-full" style={{ backgroundColor: "var(--bg)" }} />
@@ -236,11 +244,15 @@ function PortfolioCell({
             }`}
             style={{
               color: capabilitiesHoverTitleColor(hovered),
+              // drop-shadow/filter только на hover — иначе Lighthouse ругается на non-composited filter
               filter: hovered
                 ? capabilitiesHoverTitleFilter(true)
-                : isDark
-                  ? darkTitleFilter(false)
-                  : lightNeonFilter(false),
+                : "none",
+              textShadow: !hovered
+                ? isDark
+                  ? darkTitleCharShadow(false)
+                  : lightNeonTitleChar(false)
+                : undefined,
             }}
           >
             <TapeTitleLineSegments
@@ -346,13 +358,14 @@ function PortfolioStackCard(cell: PortfolioTapeItem) {
     >
       {cell.image ? (
         <div className="relative -mx-4 mb-4 aspect-[16/10] w-[calc(100%+2rem)] max-w-none overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={cell.image}
             alt=""
-            className="h-full w-full object-cover"
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 480px"
+            quality={65}
             loading="lazy"
-            decoding="async"
           />
         </div>
       ) : null}
