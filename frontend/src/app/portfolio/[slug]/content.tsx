@@ -2,10 +2,11 @@
 
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PortfolioCase, PORTFOLIO_CASES } from "@/lib/portfolio-data";
+import { PortfolioCase, getPortfolioCases } from "@/lib/portfolio-data";
+import { useLocale, useMessages } from "@/lib/i18n/locale-context";
 
 /** Кейсы: контент на всю ширину экрана с полями (без max-width у container) */
 const CASE_FULL_WIDTH = "w-full max-w-none px-4 sm:px-5 md:px-8 lg:px-10 xl:px-12";
@@ -494,6 +495,7 @@ function TextBlock({ leftText, rightText, accent }: { leftText: string; rightTex
 
 function NavLink({ href, label, direction }: { href: string; label: string; direction: "prev" | "next" }) {
   const [hovered, setHovered] = useState(false);
+  const t = useMessages().portfolio;
 
   return (
     <Link
@@ -522,7 +524,7 @@ function NavLink({ href, label, direction }: { href: string; label: string; dire
           className="text-[10px] uppercase tracking-[0.15em] block mb-1 transition-colors duration-700"
           style={{ color: hovered ? "var(--bg)" : "var(--text-muted)" }}
         >
-          {direction === "prev" ? "Предыдущий проект" : "Следующий проект"}
+          {direction === "prev" ? t.prevProject : t.nextProject}
         </span>
         <span
           className="font-heading normal-case text-[0.625rem] font-medium leading-tight sm:text-[0.65rem] md:text-[0.6875rem] transition-colors duration-700 text-pretty [overflow-wrap:break-word] [word-break:normal]"
@@ -544,14 +546,17 @@ function NavLink({ href, label, direction }: { href: string; label: string; dire
 
 export function CaseContent({ project }: { project: PortfolioCase }) {
   const [heroVisible, setHeroVisible] = useState(false);
+  const { locale } = useLocale();
+  const t = useMessages().portfolio;
 
   useEffect(() => {
     setHeroVisible(true);
   }, []);
 
-  const currentIndex = PORTFOLIO_CASES.findIndex((c) => c.id === project.id);
-  const prevCase = currentIndex > 0 ? PORTFOLIO_CASES[currentIndex - 1] : null;
-  const nextCase = currentIndex < PORTFOLIO_CASES.length - 1 ? PORTFOLIO_CASES[currentIndex + 1] : null;
+  const portfolioCases = getPortfolioCases(locale);
+  const currentIndex = portfolioCases.findIndex((c) => c.id === project.id);
+  const prevCase = currentIndex > 0 ? portfolioCases[currentIndex - 1] : null;
+  const nextCase = currentIndex < portfolioCases.length - 1 ? portfolioCases[currentIndex + 1] : null;
 
   return (
     <article className="font-montserrat text-[15px] leading-normal antialiased md:text-base">
@@ -572,7 +577,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
               style={{ color: "var(--text-muted)" }}
             >
               <ArrowLeft size={14} />
-              Все проекты
+              {t.back}
             </Link>
           </div>
 
@@ -614,10 +619,10 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
             }}
           >
             {[
-              { label: "Отрасль", value: project.industry },
-              { label: "Услуга", value: project.type },
-              { label: "Площадь", value: project.area },
-              { label: "Год", value: project.year },
+              { label: t.industry, value: project.industry },
+              { label: t.service, value: project.type },
+              { label: t.area, value: project.area },
+              { label: t.year, value: project.year },
             ].map((item) => (
               <div key={item.label}>
                 <span
@@ -658,7 +663,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
               {project.awardsLine ? (
                 <p style={{ color: "var(--text-muted)" }}>
                   <span className="text-[10px] uppercase tracking-[0.15em] font-semibold" style={{ color: "var(--text-subtle)" }}>
-                    Награды{" "}
+                    {t.awards}{" "}
                   </span>
                   {project.awardsLine}
                 </p>
@@ -672,7 +677,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
                     className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 transition-colors hover:opacity-90"
                     style={{ color: "var(--accent)" }}
                   >
-                    Посмотреть в продакшене
+                    {t.viewProduction}
                     <ArrowUpRight size={14} className="shrink-0" aria-hidden />
                   </a>
                 </p>
@@ -735,7 +740,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
                   className="text-[10px] uppercase tracking-[0.15em] font-bold mb-2"
                   style={{ color: "var(--text)" }}
                 >
-                  Ключевые задачи:
+                  {t.keyTasks}
                 </p>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                   {project.goals}
@@ -801,7 +806,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
                   className="mb-5 text-center text-[9px] font-bold uppercase tracking-[0.2em] md:mb-6"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Результаты
+                  {t.results}
                 </p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 md:gap-5">
                   {project.resultMetrics.map((m, i) => (
@@ -833,7 +838,7 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
                   className="mb-6 text-center text-[10px] font-bold uppercase tracking-[0.2em] md:mb-8"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Технологии
+                  {t.technologies}
                 </p>
                 <ul className="flex flex-wrap justify-center gap-2 md:gap-3">
                   {project.techStack.map((t) => (

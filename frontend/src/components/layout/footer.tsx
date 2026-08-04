@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { SITE_NAME, SITE_BRAND_MARK, SITE_DOMAIN, PHONE, PHONE_RAW, EMAIL, SOCIAL_LINKS } from "@/lib/constants";
 import { FONT_UI_AKONY_CTA_LARGE } from "@/lib/ui-typography";
 import { cn } from "@/lib/utils";
+import { useLocale, useMessages } from "@/lib/i18n/locale-context";
 
 export function Footer() {
   const pathname = usePathname();
+  const { locale } = useLocale();
+  const { footer: f } = useMessages();
   const [btnHovered, setBtnHovered] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -21,7 +24,7 @@ export function Footer() {
       {/* CTA Button */}
       <div className="container mx-auto py-8 sm:py-12 md:py-16">
         <a
-          href="/brief?source=footer"
+          href={getLocalizedHref("/brief?source=footer", locale)}
           onMouseEnter={() => setBtnHovered(true)}
           onMouseLeave={() => setBtnHovered(false)}
           className="group relative w-full flex items-center justify-between gap-4 px-6 sm:px-10 md:px-14 py-5 sm:py-7 md:py-9 overflow-hidden transition-shadow duration-500"
@@ -45,7 +48,7 @@ export function Footer() {
             className={`relative z-10 ${FONT_UI_AKONY_CTA_LARGE} transition-colors duration-700 text-left`}
             style={{ color: btnHovered ? "var(--bg)" : "var(--text)" }}
           >
-            Обсудить проект
+            {f.discussProject}
           </span>
 
           <span
@@ -129,10 +132,10 @@ export function Footer() {
               </a>
             )}
             <a
-              href="/privacy"
+              href={getLocalizedHref("/privacy", locale)}
               className="transition-colors duration-200 hover:text-[var(--text)]"
             >
-              Политика конфиденциальности · {SITE_DOMAIN}
+              {f.privacy} · {SITE_DOMAIN}
             </a>
             <a
               href={`mailto:${EMAIL}`}

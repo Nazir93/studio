@@ -1,87 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/lib/i18n/navigation";
+import { useRouter } from "@/lib/i18n/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIsDesktopLg } from "@/lib/use-is-desktop-lg";
 import { useTheme } from "@/lib/theme-context";
 import { cn } from "@/lib/utils";
 import { NeuralNetworkCanvas } from "@/components/effects/neural-network-canvas";
+import { useMessages } from "@/lib/i18n/locale-context";
 
 /** Заголовок баннера: один ритм; на lg+ крупнее, чем на планшете */
 const BANNER_GHOST_MEASURE_CLASS =
   "font-akony text-[clamp(0.95rem,3.8vw,2.2rem)] font-normal leading-[0.9] tracking-[0.02em] uppercase " +
   "sm:text-[clamp(1.05rem,3.2vw,2.5rem)] md:text-[clamp(1.12rem,2.6vw,2.85rem)] " +
   "lg:text-[clamp(1.45rem,3.15vw,4rem)] xl:text-[clamp(1.55rem,2.95vw,4.35rem)] 2xl:text-[clamp(1.65rem,2.85vw,4.85rem)]";
-
-const SLIDES = [
-  {
-    num: "01",
-    title: "РАЗРАБОТКА",
-    titleGhost: "САЙТОВ",
-    subtitle: "[ WEB DEVELOPMENT ]",
-    tab: "Разработка",
-    href: "/services/development",
-    lines: [
-      "Сайты, лендинги, корпоративные порталы",
-      "SaaS-платформы и веб-приложения",
-      "React · Next.js · Node.js · TypeScript",
-      "Полный цикл: от прототипа до продакшена",
-      "Адаптивная вёрстка и кроссбраузерность",
-      "SEO-оптимизация из коробки",
-    ],
-  },
-  {
-    num: "02",
-    title: "ДИЗАЙН",
-    titleGhost: "ИНТЕРФЕЙСОВ",
-    subtitle: "[ UI/UX DESIGN ]",
-    tab: "Дизайн",
-    href: "/services/ux-ui-design",
-    lines: [
-      "Исследования и аналитика пользователей",
-      "Прототипирование и wireframes",
-      "Дизайн-системы и UI-киты",
-      "Motion-дизайн и микроанимации",
-      "Figma → код без потерь",
-      "Брендинг и айдентика",
-    ],
-  },
-  {
-    num: "03",
-    title: "ИИ-РЕШЕНИЯ",
-    titleGhost: "БУДУЩЕГО",
-    subtitle: "[ AI SOLUTIONS ]",
-    tab: "ИИ-Решения",
-    href: "/services/ai-automation",
-    lines: [
-      "Чат-боты и голосовые ассистенты",
-      "Рекомендательные системы",
-      "Компьютерное зрение и OCR",
-      "Генерация контента и копирайтинг",
-      "Предиктивная аналитика",
-      "Интеграция GPT / Claude / LLM",
-    ],
-  },
-  {
-    num: "04",
-    title: "РЕКЛАМА",
-    titleGhost: "И РОСТ",
-    subtitle: "[ ADVERTISING ]",
-    tab: "Реклама",
-    href: "/services/advertising",
-    lines: [
-      "Таргетированная реклама",
-      "Контекстная реклама: Яндекс · Google",
-      "SMM-стратегия и ведение соцсетей",
-      "SEO-продвижение и аналитика",
-      "A/B тесты и оптимизация воронок",
-      "Сквозная аналитика и дашборды",
-    ],
-  },
-];
 
 const SWITCH_SOUND = "/sounds/banner-switch.mp3";
 const OFFER_LOGO = "/logo.png";
@@ -188,6 +122,8 @@ const subtitleVariants = {
 
 export function BannerSection() {
   const router = useRouter();
+  const { home } = useMessages();
+  const SLIDES = home.banner.slides;
   const switchSoundRef = useRef<HTMLAudioElement | null>(null);
   const isFirstMountRef = useRef(true);
   const [activeIdx, setActiveIdx] = useState(0);

@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { PORTFOLIO_SECTORS, type PortfolioSectorId } from "@/lib/portfolio-sectors";
 import { cn } from "@/lib/utils";
+import { useMessages } from "@/lib/i18n/locale-context";
 
 type Props = {
   activeSector: PortfolioSectorId | null;
@@ -12,6 +13,7 @@ const tabBase =
   "rounded-lg px-3 py-2 font-montserrat text-[11px] font-medium transition-[color,background-color,box-shadow] md:px-3.5 md:text-xs";
 
 export function PortfolioSectorTabs({ activeSector }: Props) {
+  const { nav, sectors } = useMessages();
   return (
     <div className="mb-8 md:mb-10">
       <div
@@ -34,7 +36,7 @@ export function PortfolioSectorTabs({ activeSector }: Props) {
             backgroundColor: activeSector === null ? "var(--bg-secondary)" : "transparent",
           }}
         >
-          Все
+          {nav.all}
         </Link>
         {PORTFOLIO_SECTORS.map((s) => {
           const on = activeSector === s.id;
@@ -55,7 +57,7 @@ export function PortfolioSectorTabs({ activeSector }: Props) {
                 backgroundColor: on ? "var(--bg-secondary)" : "transparent",
               }}
             >
-              {s.label}
+              {sectors[s.id]}
             </Link>
           );
         })}

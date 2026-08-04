@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
-
-const MESSAGE =
-  "Наш инженер свяжется с вами в ближайшее рабочее время — обычно в течение одного дня.";
+import { useMessages } from "@/lib/i18n/locale-context";
 
 function CornerFrame({ className }: { className?: string }) {
   return (
@@ -32,6 +30,7 @@ export function ThankYouContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const reduceMotion = useReducedMotion();
+  const t = useMessages().thanks;
 
   const [valid, setValid] = useState<boolean | null>(null);
 
@@ -129,10 +128,10 @@ export function ThankYouContent() {
                 <span className="relative flex h-4 w-4 items-center justify-center rounded-full border" style={{ borderColor: "var(--border)" }}>
                   <Check className="h-2.5 w-2.5" strokeWidth={2.5} style={{ color: "var(--accent)" }} aria-hidden />
                 </span>
-                Заявка получена
+                {t.received}
               </span>
               <span className="font-matrix text-[9px] uppercase tracking-[0.28em] sm:text-[10px]" style={{ color: "var(--text-subtle)" }}>
-                inbox · ok
+                {t.inbox}
               </span>
             </motion.div>
 
@@ -143,9 +142,9 @@ export function ThankYouContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...base, delay: stagger * 2 }}
             >
-              Спасибо
+              {t.title}
               <span className="block pt-1 text-[0.72em] font-normal normal-case tracking-normal sm:pt-1.5" style={{ color: "var(--text-muted)" }}>
-                за доверие
+                {t.subtitle}
               </span>
             </motion.h1>
 
@@ -157,7 +156,7 @@ export function ThankYouContent() {
             >
               <div className="absolute -left-3 top-0 hidden h-full w-px sm:block" style={{ backgroundColor: "var(--border)" }} aria-hidden />
               <p className="pl-0 text-base leading-[1.75] sm:pl-5 sm:text-lg" style={{ color: "var(--text-muted)" }}>
-                {MESSAGE}
+                {t.message}
               </p>
             </motion.div>
 
@@ -176,7 +175,7 @@ export function ThankYouContent() {
                   backgroundColor: "transparent",
                 }}
               >
-                На главную
+                {t.home}
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
               </Link>
               <Link
@@ -184,7 +183,7 @@ export function ThankYouContent() {
                 className="font-matrix text-[10px] uppercase tracking-[0.2em] underline-offset-[6px] transition-opacity hover:opacity-80 sm:text-xs"
                 style={{ color: "var(--text-subtle)" }}
               >
-                Смотреть кейсы
+                {t.cases}
               </Link>
             </motion.div>
           </div>
@@ -197,7 +196,7 @@ export function ThankYouContent() {
           animate={{ opacity: 1 }}
           transition={{ ...base, delay: stagger * 5 }}
         >
-          {SITE_NAME} · ответ не автоматический
+          {SITE_NAME} · {t.footer}
         </motion.p>
       </div>
     </section>

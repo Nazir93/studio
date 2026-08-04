@@ -7,6 +7,8 @@ import { ModalProvider } from "@/lib/modal-context";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/constants";
 import { AnalyticsScripts } from "@/components/seo/analytics";
 import { JsonLd } from "@/components/seo/json-ld";
+import { LocaleProvider } from "@/lib/i18n/locale-context";
+import { getLocale, getHtmlLang } from "@/lib/i18n/server-locale";
 import "./globals.css";
 
 /** Основной UI: AKONY — геометрический, современный (вместо Montserrat) */
@@ -109,9 +111,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const locale = getLocale();
+
   return (
     <html
-      lang="ru"
+      lang={getHtmlLang(locale)}
       data-theme="dark"
       suppressHydrationWarning
       className={`${akonyMain.variable} ${interBody.variable} ${montserratPortfolio.variable} ${blackOpsOne.variable} ${metalLord.variable} ${redMolot.variable} ${spriteGraffiti.variable}`}
@@ -127,11 +131,13 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body className="font-body font-normal normal-case antialiased theme-bg theme-text transition-colors duration-500">
-        <ThemeProvider>
-          <ModalProvider>
-            <SiteShell>{children}</SiteShell>
-          </ModalProvider>
-        </ThemeProvider>
+        <LocaleProvider locale={locale}>
+          <ThemeProvider>
+            <ModalProvider>
+              <SiteShell>{children}</SiteShell>
+            </ModalProvider>
+          </ThemeProvider>
+        </LocaleProvider>
         <AnalyticsScripts />
       </body>
     </html>

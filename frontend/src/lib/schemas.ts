@@ -1,35 +1,41 @@
 import { z } from "zod";
+import type { Locale } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
 
-export const leadFormSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Введите имя")
-    .max(100, "Имя слишком длинное"),
-  phone: z
-    .string()
-    .min(10, "Введите корректный номер телефона")
-    .max(20, "Номер слишком длинный")
-    .regex(/^[\d\s\+\-\(\)]+$/, "Некорректный формат телефона"),
-  email: z.string().email("Введите корректный email"),
-  service: z.string().min(1, "Выберите тему обращения"),
-  message: z
-    .string()
-    .min(10, "Опишите задачу чуть подробнее (от 10 символов)")
-    .max(2000, "Слишком длинный текст"),
-  honeypot: z.string().max(0, "Bot detected").optional(),
-});
+export function getLeadFormSchema(locale: Locale = "ru") {
+  const v = getMessages(locale).form.validation;
+  return z.object({
+    name: z.string().min(2, v.nameMin).max(100, v.nameMax),
+    phone: z
+      .string()
+      .min(10, v.phoneMin)
+      .max(20, v.phoneMax)
+      .regex(/^[\d\s\+\-\(\)]+$/, v.phoneFormat),
+    email: z.string().email(v.email),
+    service: z.string().min(1, v.service),
+    message: z.string().min(10, v.messageMin).max(2000, v.messageMax),
+    honeypot: z.string().max(0, "Bot detected").optional(),
+  });
+}
 
-export type LeadFormData = z.infer<typeof leadFormSchema>;
+export type LeadFormData = z.infer<ReturnType<typeof getLeadFormSchema>>;
 
-export const callbackFormSchema = z.object({
-  name: z.string().min(2, "Введите имя").max(100),
-  phone: z
-    .string()
-    .min(10, "Введите корректный номер")
-    .max(20)
-    .regex(/^[\d\s\+\-\(\)]+$/, "Некорректный формат"),
-  preferredTime: z.enum(["now", "30min", "evening", "tomorrow"]).optional(),
-  honeypot: z.string().max(0).optional(),
-});
+export const leadFormSchema = getLeadFormSchema("ru");
 
-export type CallbackFormData = z.infer<typeof callbackFormSchema>;
+export function getCallbackFormSchema(locale: Locale = "ru") {
+  const v = getMessages(locale).form.validation;
+  return z.object({
+    name: z.string().min(2, v.nameMin).max(100, v.nameMax),
+    phone: z
+      .string()
+      .min(10, v.phoneMin)
+      .max(20, v.phoneMax)
+      .regex(/^[\d\s\+\-\(\)]+$/, v.phoneFormat),
+    preferredTime: z.enum(["now", "30min", "evening", "tomorrow"]).optional(),
+    honeypot: z.string().max(0).optional(),
+  });
+}
+
+export type CallbackFormData = z.infer<ReturnType<typeof getCallbackFormSchema>>;
+
+export const callbackFormSchema = getCallbackFormSchema("ru");

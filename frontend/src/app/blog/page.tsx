@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/constants";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getBlogPosts } from "@/lib/i18n/localize-blog";
+import { getLocale } from "@/lib/i18n/server-locale";
+import { getMessages } from "@/lib/i18n/messages";
 import { BlogPageContent } from "./content";
 
-export const metadata: Metadata = {
-  title: `Блог — статьи и новости | ${SITE_NAME}`,
-  description: `Новости студии, разработка сайтов и продуктов, UX/UI, AI и автоматизация. Материалы и заметки команды ${SITE_NAME}.`,
-  alternates: { canonical: "/blog" },
-};
+export function generateMetadata(): Metadata {
+  const locale = getLocale();
+  const m = getMessages(locale);
+  return {
+    title: locale === "en" ? `Blog — articles & news | ${SITE_NAME}` : `Блог — статьи и новости | ${SITE_NAME}`,
+    description: m.meta.description,
+    alternates: { canonical: locale === "en" ? "/en/blog" : "/blog" },
+  };
+}
 
 export default function BlogPage() {
-  return <BlogPageContent posts={BLOG_POSTS} />;
+  const locale = getLocale();
+  return <BlogPageContent posts={getBlogPosts(locale)} />;
 }

@@ -1,0 +1,297 @@
+export const ruMessages = {
+  meta: {
+    tagline: "Студия разработки",
+    description:
+      "CODE 1.618 — студия разработки сайтов, лендингов, корпоративных порталов и ИИ-решений.",
+    keywords: [
+      "CODE 1.618",
+      "студия разработки",
+      "разработка сайтов",
+      "лендинги",
+      "корпоративные порталы",
+      "ИИ работники",
+      "веб-разработка",
+    ],
+  },
+  locale: {
+    label: "Язык",
+    ru: "RU",
+    en: "EN",
+    switchToEn: "English",
+    switchToRu: "Русский",
+  },
+  nav: {
+    portfolio: "Кейсы",
+    services: "Услуги",
+    aiAutomation: "ИИ и автоматизация",
+    blog: "Новости",
+    contacts: "Контакты",
+    all: "Все",
+    allServices: "Все направления",
+    devSoftware: "Сайты и разработка ПО",
+    smartContracts: "Смарт-контракты",
+    uxUi: "UX/UI-дизайн",
+    discovery: "Предпроект и Discovery",
+    testing: "Тестирование",
+    personalCabinet: "Личные кабинеты и порталы",
+    outstaff: "Аутстаф команды",
+    monday: "Внедрение Monday.com и процессов",
+    aiWorkers: "AI-сотрудники и цифровые роботы",
+    blogStudio: "Блог студии",
+    discuss: "Обсудить проект",
+    menu: "Меню",
+    close: "Закрыть",
+    contactUs: "Связаться с нами",
+    home: "Главная",
+  },
+  sectors: {
+    "web-services": "Web-сервисы",
+    "corporate-soft": "Корпоративный софт",
+    "ux-ui": "UX/UI",
+    retail: "Ритейл",
+    "mobile-apps": "Мобильные приложения",
+    "transport-logistics": "Транспорт и логистика",
+    manufacturing: "Производство",
+    industry: "Промышленность",
+    "real-estate": "Недвижимость",
+    commerce: "Коммерция",
+  },
+  services: {
+    byId: {
+      "ai-automation": {
+        title: "ИИ и автоматизация",
+        shortDescription:
+          "Monday.com, процессы, AI-сотрудники и RPA: меньше рутины в маркетинге, продажах и операционке.",
+      },
+      testing: {
+        title: "Тестирование",
+        shortDescription:
+          "Сайты, приложения, ПО, API. Ручное и автоматизированное QA, проверка работ подрядчиков.",
+      },
+      "personal-cabinet": {
+        title: "Личные кабинеты",
+        shortDescription:
+          "Порталы для сотрудников и клиентов: корпоративные сервices, интеграции, безопасность. Time & material.",
+      },
+      "preproject-research": {
+        title: "Предпроектное исследование",
+        shortDescription:
+          "Discovery и нулевой спринт: воркшопы, анализ рынка, прототип в Figma, ТЗ и дорожная карта до старта разработки.",
+      },
+      "ux-ui-design": {
+        title: "UX/UI-дизайн",
+        shortDescription:
+          "Интерфейсы сайтов и приложений: исследования, прототипы, UI-киты и дизайн-системы в Figma.",
+      },
+      development: {
+        title: "Разработка",
+        shortDescription:
+          "Frontend, Backend, iOS, Android, API. Приложения и веб-сервисы на заказ со множеством интеграций.",
+      },
+      "smart-contracts": {
+        title: "Смарт-контракты",
+        shortDescription:
+          "Solidity, тесты и аудит логики, деплой в EVM-сети, связка с фронтом и безопасные обновления.",
+      },
+      outstaff: {
+        title: "Аутстаф",
+        shortDescription:
+          "Разработчики, дизайнеры, аналитики, тестеры. Усилим вашу команду или соберём с нуля.",
+      },
+      advertising: {
+        title: "Реклама и продвижение",
+        listTitle: "Реклама",
+        shortDescription: "Таргет, контекст, SEO, SMM — заявки и сквозная аналитика по каналам.",
+      },
+    },
+  },
+  stats: [
+    { value: 7, label: "лет в разработке", suffix: "+" },
+    { value: 45, label: "проектов реализовано", suffix: "+" },
+    { value: 12, label: "специалистов в команде", suffix: "" },
+    { value: 60, label: "дней гарантии на софт", suffix: "" },
+  ],
+  footer: {
+    discussProject: "Обсудить проект",
+    privacy: "Политика конфиденциальности",
+  },
+  home: {
+    banner: {
+      offer: "Обсудить проект",
+      slides: [
+        {
+          num: "01",
+          title: "РАЗРАБОТКА",
+          titleGhost: "САЙТОВ",
+          subtitle: "[ WEB DEVELOPMENT ]",
+          tab: "Разработка",
+          href: "/services/development",
+          lines: [
+            "Сайты, лендинги, корпоративные порталы",
+            "SaaS-платформы и веб-приложения",
+            "React · Next.js · Node.js · TypeScript",
+            "Полный цикл: от прототипа до продакшена",
+            "Адаптивная вёрстка и кроссбраузерность",
+            "SEO-оптимизация из коробки",
+          ],
+        },
+        {
+          num: "02",
+          title: "ДИЗАЙН",
+          titleGhost: "ИНТЕРФЕЙСОВ",
+          subtitle: "[ UI/UX DESIGN ]",
+          tab: "Дизайн",
+          href: "/services/ux-ui-design",
+          lines: [
+            "Исследования и аналитика пользователей",
+            "Прототипирование и wireframes",
+            "Дизайн-системы и UI-киты",
+            "Motion-дизайн и микроанимации",
+            "Figma → код без потерь",
+            "Брендинг и айдентика",
+          ],
+        },
+        {
+          num: "03",
+          title: "ИИ-РЕШЕНИЯ",
+          titleGhost: "БУДУЩЕГО",
+          subtitle: "[ AI SOLUTIONS ]",
+          tab: "ИИ-Решения",
+          href: "/services/ai-automation",
+          lines: [
+            "Чат-боты и голосовые ассистенты",
+            "Рекомендательные системы",
+            "Компьютерное зрение и OCR",
+            "Генерация контента и копирайтинг",
+            "Предиктивная аналитика",
+            "Интеграция GPT / Claude / LLM",
+          ],
+        },
+        {
+          num: "04",
+          title: "РЕКЛАМА",
+          titleGhost: "И РОСТ",
+          subtitle: "[ ADVERTISING ]",
+          tab: "Реклама",
+          href: "/services/advertising",
+          lines: [
+            "Таргетированная реклама",
+            "Контекстная реклама: Яндекс · Google",
+            "SMM-стратегия и ведение соцсетей",
+            "SEO-продвижение и аналитика",
+            "A/B тесты и оптимизация воронок",
+            "Сквозная аналитика и дашборды",
+          ],
+        },
+      ],
+    },
+    whatWeDo: {
+      aria: "Демо и форматы",
+      openDemo: "Открыть демо",
+      openSection: "Открыть раздел",
+      items: [
+        {
+          id: "film",
+          title: "Кино",
+          subtitle: "Киноплёнка · кадры",
+          description:
+            "Кадры по скроллу, HUD, фоновое видео и газетная полоса — демо визуального языка студии.",
+        },
+        {
+          id: "ancient",
+          title: "Древность",
+          subtitle: "Иероглифы · пирамиды · мистика",
+          description:
+            "Альтернативная страница UX/UI: палео-контакт, Розеттский камень, кипу, каналы орошения — интерактивная витрина дизайна.",
+        },
+        {
+          id: "artistic",
+          title: "Художественные стили",
+          subtitle: "Кубизм · дада · оп-арт · пуантилизм",
+          description:
+            "Альтернативная страница UX/UI: геометрия куба, дада-коллаж, оп-арт и пуантилизм — интерфейс как выставка.",
+        },
+      ],
+    },
+    portfolio: {
+      title: "Портфолио",
+      allCases: "Все кейсы",
+    },
+    capabilities: {
+      title: "Что умеем",
+    },
+    viewAllServices: "Все услуги",
+  },
+  portfolio: {
+    title: "Кейсы",
+    allProjects: "Все проекты",
+    back: "Все проекты",
+    industry: "Отрасль",
+    service: "Услуга",
+    area: "Площадь",
+    year: "Год",
+    tagline: "Tagline",
+    awards: "Награды",
+    viewProduction: "Посмотреть в продакшене",
+    keyTasks: "Ключевые задачи:",
+    results: "Результаты",
+    technologies: "Технологии",
+    prevProject: "Предыдущий проект",
+    nextProject: "Следующий проект",
+    openFullscreen: "Открыть изображение в полном размере",
+    close: "Закрыть",
+    fullscreen: "Полноэкранный просмотр",
+    screenshot: "Скриншот интерфейса",
+    screenshotLeft: "Скриншот слева",
+    screenshotRight: "Скриншот справа",
+    heroScreenshot: "Главный скриншот проекта",
+    heroVideo: "Видео проекта",
+  },
+  blog: {
+    title: "Блог",
+    readMore: "Читать",
+  },
+  form: {
+    name: "Имя",
+    phone: "Телефон",
+    email: "Email",
+    service: "Тема обращения",
+    message: "О задаче",
+    submit: "Отправить заявку",
+    sending: "Отправка…",
+    selectService: "Выберите тему",
+    validation: {
+      nameMin: "Введите имя",
+      nameMax: "Имя слишком длинное",
+      phoneMin: "Введите корректный номер телефона",
+      phoneMax: "Номер слишком длинный",
+      phoneFormat: "Некорректный формат телефона",
+      email: "Введите корректный email",
+      service: "Выберите тему обращения",
+      messageMin: "Опишите задачу чуть подробнее (от 10 символов)",
+      messageMax: "Слишком длинный текст",
+    },
+  },
+  thanks: {
+    received: "Заявка получена",
+    inbox: "inbox · ok",
+    title: "Спасибо",
+    subtitle: "за доверие",
+    message:
+      "Наш инженер свяжется с вами в ближайшее рабочее время — обычно в течение одного дня.",
+    home: "На главную",
+    cases: "Смотреть кейсы",
+    footer: "ответ не автоматический",
+  },
+  errors: {
+    notFoundTitle: "Страница не найдена",
+    notFoundText: "Запрошенная страница не существует или была перемещена.",
+    notFoundHome: "На главную",
+    errorTitle: "Что-то пошло не так",
+    errorText: "Попробуйте обновить страницу или вернитесь на главную.",
+    tryAgain: "Обновить",
+  },
+  common: {
+    loading: "Загрузка…",
+  },
+} as const;

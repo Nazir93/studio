@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import { Link, usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
 import { X, Sun, Moon, Send } from "lucide-react";
 import { PHONE, PHONE_RAW, EMAIL, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
 import { WhatsAppGlyph, MaxMessengerIcon } from "@/components/ui/contact-channels-bar";
-import { HEADER_TOP_LINKS, NAV_SECTIONS } from "@/lib/nav-config";
+import { getHeaderTopLinks, getNavSections } from "@/lib/i18n/nav";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import {
   FONT_UI_MONO_NAV,
   FONT_UI_MONO_SECTION,
@@ -164,8 +165,11 @@ function CircuitGrid() {
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { toggleTheme, isDark } = useTheme();
+  const { locale } = useLocale();
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const headerTopLinks = useMemo(() => getHeaderTopLinks(locale), [locale]);
+  const navSections = useMemo(() => getNavSections(locale), [locale]);
 
   useEffect(() => {
     const handleOpenMenu = () => setIsOpen(true);
@@ -285,7 +289,7 @@ export function Header() {
 
           <nav className="container mx-auto pt-16 sm:pt-20 pb-4 sm:pb-6 flex flex-col min-h-full safe-bottom">
             <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-10 sm:gap-y-7">
-              {NAV_SECTIONS.map((section) => (
+              {navSections.map((section) => (
                 <div key={section.label}>
                   <h3
                     className={`${FONT_UI_MONO_SECTION} mb-2 sm:mb-3 pb-1.5 sm:pb-2 border-b`}
@@ -297,7 +301,7 @@ export function Header() {
                     {section.items.map((item) => (
                       <a
                         key={item.href}
-                        href={item.href}
+                        href={getLocalizedHref(item.href, locale)}
                         onClick={() => setIsOpen(false)}
                         className={`${FONT_UI_MONO_MENU_BODY} transition-colors py-1 min-h-[36px] flex items-center`}
                         style={{ color: "var(--text-muted)" }}
@@ -390,7 +394,9 @@ export function Header() {
 
 export function NavBar() {
   const { isDark, toggleTheme } = useTheme();
+  const { locale } = useLocale();
   const pathname = usePathname();
+  const headerTopLinks = useMemo(() => getHeaderTopLinks(locale), [locale]);
   const isHome = pathname === "/";
   /** Главная: шапка в потоке страницы, сплошной фон — без sticky и без «стекла» поверх баннера */
   const stickyBar = !isHome;
@@ -415,7 +421,7 @@ export function NavBar() {
         {/* Left: logo + contacts */}
         <div className="flex items-center gap-4 sm:gap-6">
           <a
-            href="/"
+            href={getLocalizedHref("/", locale)}
             className="flex h-8 shrink-0 items-center sm:h-9"
             aria-label={SITE_NAME}
           >
@@ -448,7 +454,7 @@ export function NavBar() {
         {/* Плоские ссылки + тема (как в макете: Кейсы · Услуги · …) */}
         <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7 min-w-0 flex-1 justify-end">
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 xl:gap-x-5">
-            {HEADER_TOP_LINKS.map((item) => {
+            {headerTopLinks.map((item) => {
               const pathOnly = item.href.split("?")[0];
               const isActive =
                 pathOnly === "/"
@@ -457,7 +463,7 @@ export function NavBar() {
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={getLocalizedHref(item.href, locale)}
                   className={`${FONT_UI_MONO_NAV} shrink-0 whitespace-nowrap py-2 transition-colors`}
                   style={{ color: isActive ? "var(--text)" : "var(--text-muted)" }}
                 >
@@ -466,6 +472,8 @@ export function NavBar() {
               );
             })}
           </div>
+
+          <LanguageSwitcher className="ml-1 shrink-0" />
 
           {/* Theme toggle */}
           <button
