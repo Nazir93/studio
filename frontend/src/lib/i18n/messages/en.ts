@@ -2,17 +2,17 @@ import type { Messages } from "@/lib/i18n/messages/types";
 
 export const enMessages = {
   meta: {
-    tagline: "Development studio",
+    tagline: "CODE 1.618 · product & engineering",
     description:
-      "CODE 1.618 — a studio building websites, landing pages, corporate portals, and AI solutions.",
+      "CODE 1.618 — a digital product studio: web, portals, integrations, and AI automation. Case studies describe projects — not payment services.",
     keywords: [
       "CODE 1.618",
       "development studio",
-      "web development",
-      "landing pages",
+      "digital products",
       "corporate portals",
-      "AI workers",
-      "software development",
+      "AI automation",
+      "web development",
+      "code1618",
     ],
   },
   locale: {
@@ -45,6 +45,7 @@ export const enMessages = {
     close: "Close",
     contactUs: "Contact us",
     home: "Home",
+    academy: "Academy",
   },
   sectors: {
     "web-services": "Web services",
@@ -248,6 +249,8 @@ export const enMessages = {
     screenshotRight: "Right screenshot",
     heroScreenshot: "Project hero screenshot",
     heroVideo: "Project video",
+    caseDisclaimer:
+      "CODE 1.618 portfolio case study. Project description only — not a payments or banking service.",
   },
   blog: {
     title: "Blog",

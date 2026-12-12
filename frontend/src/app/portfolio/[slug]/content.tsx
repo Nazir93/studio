@@ -638,6 +638,18 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
             ))}
           </div>
 
+          <p
+            className="mb-6 text-xs leading-relaxed md:mb-8 md:text-sm transition-all duration-1000 ease-out"
+            style={{
+              color: "var(--text-muted)",
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(12px)",
+              transitionDelay: "240ms",
+            }}
+          >
+            {t.caseDisclaimer}
+          </p>
+
           {(project.clientNote || project.tagline || project.awardsLine || project.productionUrl) && (
             <div
               className="mb-10 space-y-2 text-sm md:mb-12 md:space-y-2.5 transition-all duration-1000 ease-out"

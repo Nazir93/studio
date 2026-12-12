@@ -6,6 +6,9 @@ export const CITY = process.env.NEXT_PUBLIC_CITY || "";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 /** Домен для подписей в футере / политике (без протокола) */
 export const SITE_DOMAIN = "code1618.ru";
+/** Академия AI 1.618 — переход из студии */
+export const ACADEMY_URL =
+  process.env.NEXT_PUBLIC_ACADEMY_URL || "https://code1618.net";
 
 export const PHONE = "+7 917 704-18-93";
 export const PHONE_RAW = "+79177041893";

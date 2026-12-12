@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
 import { ArrowRight } from "lucide-react";
-import { SITE_NAME, SITE_BRAND_MARK, SITE_DOMAIN, PHONE, PHONE_RAW, EMAIL, SOCIAL_LINKS } from "@/lib/constants";
+import { SITE_NAME, SITE_BRAND_MARK, SITE_DOMAIN, PHONE, PHONE_RAW, EMAIL, SOCIAL_LINKS, ACADEMY_URL } from "@/lib/constants";
 import { FONT_UI_AKONY_CTA_LARGE } from "@/lib/ui-typography";
 import { cn } from "@/lib/utils";
 import { useLocale, useMessages } from "@/lib/i18n/locale-context";
@@ -11,7 +11,7 @@ import { useLocale, useMessages } from "@/lib/i18n/locale-context";
 export function Footer() {
   const pathname = usePathname();
   const { locale } = useLocale();
-  const { footer: f } = useMessages();
+  const { footer: f, nav } = useMessages();
   const [btnHovered, setBtnHovered] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -131,6 +131,14 @@ export function Footer() {
                 MAX
               </a>
             )}
+            <a
+              href={ACADEMY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[var(--text)]"
+            >
+              {nav.academy}
+            </a>
             <a
               href={getLocalizedHref("/privacy", locale)}
               className="transition-colors duration-200 hover:text-[var(--text)]"
