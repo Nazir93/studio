@@ -46,7 +46,7 @@ const SPLICE_DURATION = 0.08;
 const JAM_POSITION = 0.55;
 
 /** Фон: «Как создавались эффекты в старых фильмах» → public/videos/film-old-movies-effects.mp4 */
-const BACKGROUND_VIDEO_SRC = "/videos/film-old-movies-effects.mp4";
+const BACKGROUND_VIDEO_SRC = "/studio/videos/film-old-movies-effects.mp4";
 
 /* ─── HELPERS ─── */
 
@@ -284,7 +284,7 @@ function FilmNewspaperEpilogue() {
                   Заметки редактора
                 </h2>
                 <p className="mt-2 text-[11px] leading-relaxed sm:text-xs" style={{ color: "var(--text-muted)" }}>
-                  Вся полоса набрана одним шрифтом. Свет/тема страницы — переключатель в шапке сайта.
+                  Вся полоса набрана одним шрифтом. Страница остаётся светлой, как и остальные разделы студии.
                 </p>
               </article>
             </div>

@@ -2,6 +2,14 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
+@font-face {
+  font-family: "Kudry";
+  src: url("https://db.onlinewebfonts.com/t/ac63e40623cdfde3fd19a38aec44980b.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -25,25 +33,26 @@
 
   /* Монохром в духе Instagram: без цветных акцентов */
   :root {
-    --font-matrix: "JetBrains Mono", ui-monospace, "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
-    --bg: #0A0A0A;
-    --bg-secondary: #111111;
-    --text: #FFFFFF;
-    --text-muted: rgba(255, 255, 255, 0.65);
-    --text-subtle: rgba(255, 255, 255, 0.35);
-    --border: rgba(255, 255, 255, 0.12);
-    --accent: #fafafa;
-    --accent-hover: #ffffff;
+    --font-matrix: "Montserrat", system-ui, sans-serif;
+    --bg: #fafafa;
+    --bg-secondary: #ffffff;
+    --text: #171717;
+    --text-muted: #525252;
+    --text-subtle: #6b6b6b;
+    --border: #dbdbdb;
+    --accent: #171717;
+    --accent-hover: #000000;
+    color-scheme: light;
   }
 
   [data-theme="light"] {
     --bg: #fafafa;
     --bg-secondary: #ffffff;
-    --text: #262626;
-    --text-muted: #8e8e8e;
-    --text-subtle: #a8a8a8;
+    --text: #171717;
+    --text-muted: #525252;
+    --text-subtle: #6b6b6b;
     --border: #dbdbdb;
-    --accent: #262626;
+    --accent: #171717;
     --accent-hover: #000000;
     color-scheme: light;
   }
@@ -174,7 +183,399 @@
 }
 
 @layer components {
-  /* AKONY (`font-heading`): только главный h1 страницы. Остальные заголовки — font-body. */
+  /* Headings use Unbounded, the same face as the academy. AKONY stays on buttons. */
+  .font-heading {
+    font-family: var(--font-main), system-ui, sans-serif;
+  }
+
+  .font-akony {
+    font-family: var(--font-akony), sans-serif;
+  }
+
+  /**
+   * Бренд в шапке — как в menubar академии:
+   * CODE 1.618 + подпись продукта (Студия разработки / Академия).
+   */
+  /* Same inset and bar height as the academy menubar, so the mark does not shift between sections. */
+  :root {
+    --studio-topbar-h: 64px;
+  }
+
+  .studio-topbar {
+    box-sizing: border-box;
+    height: var(--studio-topbar-h);
+    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  }
+
+  .studio-side-chrome {
+    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  }
+
+  .studio-side-menu {
+    background-color: color-mix(in srgb, var(--bg-secondary) 95%, transparent);
+  }
+
+  .studio-theme-toggle .theme-icon-when-dark {
+    display: none;
+  }
+
+  [data-theme="dark"] .studio-theme-toggle .theme-icon-when-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .studio-theme-toggle .theme-icon-when-dark {
+    display: block;
+  }
+
+  /* Section tapes stay under the brand bar, so scroll does not swap the top chrome. */
+  .studio-section-bar {
+    top: var(--studio-topbar-h);
+  }
+
+  .studio-topbar-row {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-left: max(clamp(16px, 3vw, 40px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(16px, 3vw, 40px), env(safe-area-inset-right, 0px));
+  }
+
+  .studio-topbar-logo {
+    height: 36px;
+  }
+
+  @media (max-width: 1023px) {
+    :root {
+      --studio-topbar-h: 56px;
+    }
+
+    .studio-topbar {
+      height: var(--studio-topbar-h);
+    }
+
+    .studio-topbar-logo {
+      height: 30px;
+    }
+  }
+
+  .studio-legal {
+    width: min(100% - 2rem, 42rem);
+    margin: 0 auto;
+    padding: 5.5rem 0 3rem;
+    color: var(--text);
+  }
+
+  @media (max-width: 1023px) {
+    .studio-legal {
+      padding-right: 1.35rem;
+    }
+  }
+
+  .studio-legal-kicker,
+  .studio-legal-date {
+    margin: 0;
+    font-family: var(--font-matrix), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .studio-legal h1 {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-main), var(--font-body), sans-serif;
+    font-size: clamp(1.35rem, 5.4vw, 2.2rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .studio-legal-lead,
+  .studio-legal p,
+  .studio-legal li {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .studio-legal-lead {
+    margin: 0.8rem 0 0;
+  }
+
+  .studio-legal-date {
+    margin-top: 0.7rem;
+  }
+
+  .studio-legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0.4rem;
+  }
+
+  .studio-legal-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.78rem;
+  }
+
+  .studio-legal-nav a.is-current {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .studio-legal section {
+    margin-top: 1.4rem;
+  }
+
+  .studio-legal h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .studio-legal p {
+    margin: 0.45rem 0 0;
+  }
+
+  .studio-legal ul {
+    margin: 0.45rem 0 0;
+    padding-left: 1.15rem;
+  }
+
+  .studio-legal a {
+    color: var(--text);
+  }
+
+  .studio-legal-choice {
+    margin-top: 1.2rem;
+    min-height: 2.6rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .studio-cookie {
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    z-index: 64;
+    width: min(28rem, calc(100% - 24px));
+    margin-inline: auto;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    color: var(--text);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+  }
+
+  .studio-cookie-title {
+    margin: 0;
+    font-family: var(--font-matrix), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .studio-cookie-text {
+    margin: 0.4rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .studio-cookie-text a {
+    color: var(--text);
+  }
+
+  .studio-cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .studio-cookie-primary,
+  .studio-cookie-secondary {
+    min-height: 2.4rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+
+  .studio-cookie-primary {
+    border: 0;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .studio-cookie-secondary {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+  }
+
+  @media (min-width: 1024px) {
+    .studio-cookie {
+      left: auto;
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      margin-inline: 0;
+    }
+  }
+
+  .studio-theme-toggle,
+  .studio-theme-toggle:hover,
+  .studio-theme-toggle:active,
+  .studio-theme-toggle:focus,
+  .studio-theme-toggle:focus-visible {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .brand-shine {
+    display: inline-block;
+    font-family: var(--font-main), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background-image: linear-gradient(
+      90deg,
+      #8a8a8a 0%,
+      #ffffff 22%,
+      #c8c8c8 40%,
+      #ffffff 58%,
+      #8a8a8a 100%
+    );
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: brand-shine-move 2.8s linear infinite;
+  }
+
+  @keyframes brand-shine-move {
+    0% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-shine {
+      animation: none;
+      background-position: 40% 50%;
+      color: var(--text);
+      -webkit-text-fill-color: var(--text);
+      background-image: none;
+    }
+  }
+
+  [data-theme="light"] .brand-shine {
+    animation: none;
+    background-image: none;
+    color: #111111;
+    -webkit-text-fill-color: #111111;
+  }
+
+  .banner-hero-title {
+    display: block;
+    width: 100%;
+    font-size: clamp(1rem, 4.4vw, 1.15rem);
+  }
+
+  @media (min-width: 768px) {
+    .banner-hero-title {
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .banner-hero-title {
+      font-size: clamp(2.75rem, 5vw, 6.4rem);
+    }
+  }
+
+  .banner-title-shine {
+    display: block;
+    width: 100%;
+    background-image: linear-gradient(
+      105deg,
+      #5a5a5a 0%,
+      #b8b8b8 10%,
+      #ffffff 20%,
+      #8fa0b8 32%,
+      #ffffff 46%,
+      #e8c478 58%,
+      #ffffff 72%,
+      #9aa4b2 84%,
+      #6a6a6a 100%
+    );
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: banner-title-shine 3.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.16));
+  }
+
+  /* Light theme: solid ink — clipped shine washes out AKONY on pale bg */
+  [data-theme="light"] .banner-title-shine {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #111111;
+    -webkit-text-fill-color: #111111;
+    animation: none;
+    filter: none;
+  }
+
+  @keyframes banner-title-shine {
+    0%,
+    100% {
+      background-position: 100% 50%;
+    }
+    50% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banner-title-shine {
+      animation: none;
+      background-position: 40% 50%;
+      filter: none;
+    }
+  }
+
   .font-heading {
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -244,9 +645,9 @@
     }
   }
 
-  /** Липкие полосы «Что умеем» / «Портфолио» — явный font-family: next/font задаёт --font-main на <html> */
+  /** Липкие полосы «Что умеем» / «Портфолио» */
   .section-tape-heading {
-    font-family: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-main), system-ui, sans-serif;
     font-size: clamp(0.72rem, 2vw + 0.4rem, 1.85rem);
     line-height: 1.14;
     overflow-wrap: break-word;
@@ -347,7 +748,7 @@
   }
 
   .logo-text {
-    font-family: var(--font-main), sans-serif;
+    font-family: var(--font-akony), sans-serif;
     text-transform: uppercase;
     transform: scaleX(0.65);
     transform-origin: left center;
@@ -501,40 +902,68 @@
   }
 
   .safe-top {
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: max(env(safe-area-inset-top, 0px), var(--tg-safe-top, 0px));
   }
 
   /** Sticky-шапка под статус-бар / вырез */
   .safe-sticky-top {
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: max(env(safe-area-inset-top, 0px), var(--tg-safe-top, 0px));
+  }
+
+  html.tg-miniapp .studio-topbar,
+  html.tg-miniapp .studio-topbar-row {
+    height: auto;
+    min-height: 56px;
+  }
+
+  @media (min-width: 1024px) {
+    html.tg-miniapp .studio-topbar,
+    html.tg-miniapp .studio-topbar-row {
+      min-height: 64px;
+    }
   }
 
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  /**
-   * Нижняя навигация: без color-mix (старые браузеры) — полупрозрачный фон по теме.
-   * С color-mix — как задумано в дизайне.
-   */
-  .mobile-bottom-nav-shell {
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+  /* ---------- Liquid glass surface (shared frame + fill from dock) ---------- */
+  .lg-surface,
+  .lg-surface--pill,
+  .lg-surface--panel {
+    isolation: isolate;
+    border-color: transparent !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    -webkit-backdrop-filter: blur(2.5px) saturate(240%) brightness(1.12) contrast(1.08);
+    backdrop-filter: blur(2.5px) saturate(240%) brightness(1.12) contrast(1.08);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+      inset 0 0 22px rgba(255, 255, 255, 0.14),
+      0 14px 36px -14px rgba(0, 0, 0, 0.45) !important;
   }
 
-  [data-theme="light"] .mobile-bottom-nav-shell {
-    background-color: rgba(250, 250, 250, 0.94);
+  .lg-surface--pill {
+    border-radius: 999px !important;
+    overflow: hidden;
   }
 
-  [data-theme="dark"] .mobile-bottom-nav-shell {
-    background-color: rgba(10, 10, 10, 0.94);
+  .lg-surface--panel {
+    border-radius: 16px !important;
+    overflow: hidden;
   }
 
-  @supports (background: color-mix(in srgb, white, black)) {
-    [data-theme="light"] .mobile-bottom-nav-shell,
-    [data-theme="dark"] .mobile-bottom-nav-shell {
-      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
-    }
+  [data-theme="light"] .lg-surface,
+  [data-theme="light"] .lg-surface--pill,
+  [data-theme="light"] .lg-surface--panel {
+    background: rgba(255, 255, 255, 0.42) !important;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+      inset 0 0 22px rgba(255, 255, 255, 0.35),
+      0 14px 36px -14px rgba(0, 0, 0, 0.22) !important;
   }
 
   /* Терминал / стеклянные панели: fallback без color-mix */
@@ -568,6 +997,241 @@
       padding-left: max(10px, env(safe-area-inset-left, 0px));
       padding-right: max(10px, env(safe-area-inset-right, 0px));
     }
+  }
+}
+
+/* ---------- Liquid glass bottom nav (unlayered — must beat Tailwind utilities) ---------- */
+@media (max-width: 1023px) {
+  html body nav.lg-dock.lg-dock {
+    --lg-dock-w: calc(100vw - 1.25rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    left: calc((100vw - var(--lg-dock-w)) / 2) !important;
+    right: auto !important;
+    width: var(--lg-dock-w) !important;
+    bottom: calc(0.75rem + max(0.35rem, env(safe-area-inset-bottom, 0px))) !important;
+    margin: 0 !important;
+    max-width: none;
+    border: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.07) !important;
+    -webkit-backdrop-filter: blur(2.5px) saturate(240%) brightness(1.12) contrast(1.08) !important;
+    backdrop-filter: blur(2.5px) saturate(240%) brightness(1.12) contrast(1.08) !important;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+      inset 0 0 22px rgba(255, 255, 255, 0.14),
+      0 14px 36px -12px rgba(0, 0, 0, 0.5) !important;
+    transform: none;
+    opacity: 1;
+    transition:
+      left 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html body nav.lg-dock.lg-dock.lg-refract {
+    -webkit-backdrop-filter: url(#lg-refract) blur(1px) brightness(1.1) !important;
+    backdrop-filter: url(#lg-refract) blur(1px) brightness(1.1) !important;
+  }
+
+  html body nav.lg-dock.lg-dock.is-hidden {
+    transform: translateY(calc(100% + 32px)) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html body nav.lg-dock.lg-dock.is-collapsed {
+    left: max(14px, env(safe-area-inset-left, 0px)) !important;
+    right: auto !important;
+    width: 66px !important;
+    max-width: 66px !important;
+    height: 66px !important;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html body nav.lg-dock.lg-dock,
+    nav.lg-dock .lg-dock-mark,
+    nav.lg-dock .lg-dock-tabs {
+      transition: none !important;
+    }
+  }
+
+  nav.lg-dock .lg-dock-mark {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.72);
+    transition:
+      opacity 0.28s ease,
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  nav.lg-dock.is-collapsed .lg-dock-mark {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  nav.lg-dock .lg-dock-mark img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  nav.lg-dock .lg-dock-tabs {
+    transition: opacity 0.22s ease;
+  }
+
+  nav.lg-dock.is-collapsed .lg-dock-tabs {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  nav.lg-dock .lg-lens {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(130% 160% at 50% 50%, transparent 52%, rgba(255, 255, 255, 0.2) 86%, rgba(255, 255, 255, 0.38) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 38%, transparent 70%, rgba(255, 255, 255, 0.1) 100%);
+    box-shadow:
+      inset 3px 0 4px -1px rgba(255, 40, 120, 0.22),
+      inset -3px 0 4px -1px rgba(40, 170, 255, 0.24),
+      inset 0 3px 4px -2px rgba(255, 220, 90, 0.18);
+    mix-blend-mode: screen;
+  }
+
+  nav.lg-dock .lg-shine {
+    position: absolute;
+    inset: -40% -10%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.05) 38%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(200, 230, 255, 0.18) 54%,
+      transparent 66%
+    );
+    background-size: 260% 100%;
+    animation: lg-sheen 7s ease-in-out infinite;
+    mix-blend-mode: soft-light;
+  }
+
+  @keyframes lg-sheen {
+    0%,
+    100% {
+      background-position: 120% 0;
+    }
+    50% {
+      background-position: -20% 0;
+    }
+  }
+
+  nav.lg-dock .lg-dock-tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 2px;
+    width: 100%;
+    min-height: 62px;
+    padding: 5px;
+    background: transparent !important;
+  }
+
+  nav.lg-dock .lg-dock-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 6px 2px;
+    border-radius: 999px;
+    color: #ffffff;
+    text-decoration: none;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55));
+    transition: background 0.25s ease, transform 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  nav.lg-dock .lg-dock-item:active {
+    transform: scale(0.92);
+  }
+
+  nav.lg-dock .lg-dock-item.is-active {
+    background: rgba(255, 255, 255, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+
+  nav.lg-dock .lg-dock-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  nav.lg-dock .lg-dock-label {
+    display: block;
+    line-height: 1.15;
+    font-size: 10px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: inherit;
+  }
+
+  [data-theme="light"] html body nav.lg-dock.lg-dock {
+    background: rgba(255, 255, 255, 0.42) !important;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+      inset 0 0 22px rgba(255, 255, 255, 0.35),
+      0 14px 36px -14px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  [data-theme="light"] nav.lg-dock .lg-dock-item {
+    color: #111111;
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.8));
+  }
+
+  [data-theme="light"] nav.lg-dock .lg-dock-item.is-active {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Content scrolls under the floating glass */
+  main {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.lg-dock .lg-shine {
+    animation: none;
   }
 }
 
@@ -741,4 +1405,385 @@
 
 .matrix-scanline {
   animation: matrix-scanline 8s linear infinite;
+}
+
+/* One face for every heading and the banner title line. Body, menu and buttons stay as they are. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading,
+.section-tape-heading,
+.page-hero-display-title,
+.page-inset-hero-title,
+.section-display-title,
+.services-page-h1 {
+  font-family: var(--font-main), system-ui, sans-serif !important;
+}
+
+/* Hero banner keeps AKONY, as before the heading unification. */
+h1.banner-hero-title,
+p.banner-hero-title {
+  font-family: var(--font-akony), sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* Exchange type: Montserrat for the studio interface. Code stays monospace. */
+:root {
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+body,
+body *:not(pre):not(code):not(kbd):not(samp):not(.font-blackops):not(.font-metallord):not(.font-redmolot):not(.font-graffiti):not(.brand-shine):not(.font-blackops *):not(.font-metallord *):not(.font-redmolot *):not(.font-graffiti *):not(.brand-shine *):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(h1 *):not(h2 *):not(h3 *):not(h4 *):not(h5 *):not(h6 *):not(.font-heading):not(.font-heading *):not(.banner-hero-title):not(.banner-hero-title *):not(.font-akony):not(.font-akony *):not(.section-tape-heading):not(.page-hero-display-title):not(.page-inset-hero-title):not(.section-display-title):not(.services-page-h1) {
+  font-family: var(--font-body), "Montserrat", system-ui, sans-serif !important;
+}
+.font-blackops,
+.font-blackops * {
+  font-family: var(--font-blackops), sans-serif !important;
+}
+.font-metallord,
+.font-metallord * {
+  font-family: var(--font-metallord), sans-serif !important;
+}
+.font-redmolot,
+.font-redmolot * {
+  font-family: var(--font-redmolot), sans-serif !important;
+}
+.font-graffiti,
+.font-graffiti * {
+  font-family: var(--font-graffiti), cursive !important;
+}
+pre,
+pre *,
+code,
+code *,
+kbd,
+samp {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading,
+.section-tape-heading,
+.page-hero-display-title,
+.page-inset-hero-title,
+.section-display-title,
+.services-page-h1,
+h1 *,
+h2 *,
+h3 *,
+h4 *,
+h5 *,
+h6 *,
+.font-heading * {
+  font-family: var(--font-main), system-ui, sans-serif !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+.banner-hero-title,
+h1.banner-hero-title,
+p.banner-hero-title,
+.banner-hero-title * {
+  font-family: var(--font-akony), sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+}
+.font-akony:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.banner-hero-title),
+.font-akony:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.banner-hero-title) * {
+  font-family: var(--font-akony), sans-serif !important;
+}
+.brand-shine,
+.brand-wordmark-label {
+  font-family: "Kudry", Georgia, "Times New Roman", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important;
+  transform: skewX(-3deg);
+  transform-origin: left bottom;
+}
+
+/* Exchange bottom bar. Collapsed logo stays on the left. */
+@media (max-width: 1023px) {
+  html body nav.lg-dock.lg-dock,
+  html body nav.lg-dock.lg-dock.lg-refract,
+  html[data-theme="light"] body nav.lg-dock.lg-dock,
+  html[data-theme="light"] body nav.lg-dock.lg-dock.lg-refract {
+    height: 72px !important;
+    background: rgba(255, 255, 255, 0.34) !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.52) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06) !important;
+    backdrop-filter: blur(26px) saturate(210%) brightness(1.06) !important;
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.1),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.55) !important;
+  }
+
+  html:not([data-theme="light"]) body nav.lg-dock.lg-dock,
+  html:not([data-theme="light"]) body nav.lg-dock.lg-dock.lg-refract {
+    background: rgba(18, 18, 18, 0.72) !important;
+    border-color: rgba(38, 38, 38, 0.9) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(140%) brightness(0.95) !important;
+    backdrop-filter: blur(26px) saturate(140%) brightness(0.95) !important;
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.55),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+
+  nav.lg-dock::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 48%);
+  }
+
+  html:not([data-theme="light"]) nav.lg-dock::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, transparent 50%);
+  }
+
+  nav.lg-dock .lg-lens,
+  nav.lg-dock .lg-shine {
+    display: none !important;
+  }
+
+  nav.lg-dock .lg-dock-tabs {
+    position: relative !important;
+    z-index: 1;
+    min-height: 64px !important;
+    padding: 6px 4px !important;
+  }
+
+  nav.lg-dock .lg-dock-indicator {
+    display: none;
+  }
+
+  nav.lg-dock .lg-dock-item:hover,
+  nav.lg-dock .lg-dock-item:focus-visible {
+    color: #262626 !important;
+  }
+
+  nav.lg-dock .lg-dock-item,
+  [data-theme="light"] nav.lg-dock .lg-dock-item {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    color: rgba(38, 38, 38, 0.55) !important;
+  }
+
+  html:not([data-theme="light"]) nav.lg-dock .lg-dock-item {
+    color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  nav.lg-dock .lg-dock-item.is-active,
+  [data-theme="light"] nav.lg-dock .lg-dock-item.is-active {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #262626 !important;
+  }
+
+  html:not([data-theme="light"]) nav.lg-dock .lg-dock-item.is-active {
+    color: #fafafa !important;
+  }
+
+  nav.lg-dock .lg-dock-item svg {
+    width: 24px !important;
+    height: 24px !important;
+    stroke-width: 1.75 !important;
+  }
+
+  nav.lg-dock .lg-dock-item.is-active svg {
+    stroke-width: 2.35 !important;
+  }
+
+  nav.lg-dock .lg-dock-label {
+    font-family: var(--font-body), "Montserrat", system-ui, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  nav.lg-dock .lg-dock-item.is-active .lg-dock-label {
+    font-weight: 600 !important;
+  }
+}
+
+/* Product switcher: same black bar as the marketplace and the exchange. */
+.brand-menu {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 34px;
+  margin: 0;
+  padding: 10px 16px;
+  background: #000;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-body), "Montserrat", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.brand-menu-links {
+  display: contents;
+}
+
+.brand-menu-links a {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .brand-menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+
+  .brand-menu-links {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 8px 16px;
+  }
+
+  .brand-menu-links a {
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand-menu {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.brand-menu-mark {
+  grid-column: 1 / -1;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .brand-menu-mark {
+    grid-column: auto;
+    flex-shrink: 0;
+    text-align: left;
+  }
+}
+
+.brand-menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-menu a:hover {
+  color: #fff;
+}
+
+.brand-menu a.is-active {
+  color: #fff;
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+h1 *,
+h2 *,
+h3 *,
+h4 *,
+h5 *,
+h6 *,
+.font-heading,
+.font-heading *,
+.section-tape-heading,
+.page-hero-display-title,
+.page-inset-hero-title,
+.section-display-title,
+.services-page-h1,
+.banner-hero-title,
+.banner-hero-title *,
+h1.banner-hero-title,
+p.banner-hero-title {
+  font-family: "Montserrat", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  text-transform: none !important;
+}
+button,
+input[type="submit"],
+a.hub-btn,
+a[href*="/brief"] {
+  border-radius: 10px !important;
+  font-family: "Montserrat", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+button *,
+a.hub-btn *,
+a[href*="/brief"] * {
+  font-family: "Montserrat", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+@media (min-width: 1024px) {
+  a[href*="/brief"] {
+    border-radius: 999px !important;
+  }
+}
+nav.lg-dock a,
+nav.lg-dock button,
+nav.lg-dock a *,
+nav.lg-dock button *,
+header button,
+header button *,
+.studio-side-chrome button,
+.studio-side-chrome button *,
+button[aria-label="Открыть меню"],
+button[aria-label="Закрыть меню"],
+button[aria-label="Следующий слайд баннера"],
+button[aria-label="Предыдущий слайд баннера"] {
+  border-radius: 0 !important;
+  font-family: var(--font-body), "Montserrat", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+button[aria-label="Следующий слайд баннера"],
+button[aria-label="Предыдущий слайд баннера"] {
+  border-radius: 999px !important;
 }

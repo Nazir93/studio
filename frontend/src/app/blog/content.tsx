@@ -98,7 +98,36 @@ function PostCard({
   );
 }
 
-export function BlogPageContent({ posts }: { posts: readonly BlogPost[] }) {
+function blogPageHref(page: number) {
+  return page <= 1 ? "/blog" : `/blog?page=${page}`;
+}
+
+function blogPageWindow(current: number, totalPages: number): Array<number | "gap"> {
+  if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+  const pages = new Set([1, totalPages, current - 1, current, current + 1]);
+  const sorted = Array.from(pages)
+    .filter((page) => page >= 1 && page <= totalPages)
+    .sort((a, b) => a - b);
+  const tokens: Array<number | "gap"> = [];
+  for (const page of sorted) {
+    const prev = tokens[tokens.length - 1];
+    if (typeof prev === "number" && page - prev > 1) tokens.push("gap");
+    tokens.push(page);
+  }
+  return tokens;
+}
+
+export function BlogPageContent({
+  posts,
+  page,
+  totalPages,
+  startIndex,
+}: {
+  posts: readonly BlogPost[];
+  page: number;
+  totalPages: number;
+  startIndex: number;
+}) {
   return (
     <section className="pt-32 pb-20 md:pt-40 md:pb-28" style={{ backgroundColor: "var(--bg)" }}>
       <div className="container mx-auto">
@@ -116,9 +145,65 @@ export function BlogPageContent({ posts }: { posts: readonly BlogPost[] }) {
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {posts.map((post, i) => (
-            <PostCard key={post.slug} post={post} index={i} />
+            <PostCard key={post.slug} post={post} index={startIndex + i} />
           ))}
         </div>
+
+        {totalPages > 1 ? (
+          <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Страницы блога">
+            {page > 1 ? (
+              <Link
+                href={blogPageHref(page - 1)}
+                className="inline-flex min-h-10 items-center rounded-full border px-4 text-sm"
+                style={{ borderColor: "var(--border)", color: "var(--text)" }}
+              >
+                Назад
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-10 items-center rounded-full border px-4 text-sm opacity-40" style={{ borderColor: "var(--border)", color: "var(--text)" }}>
+                Назад
+              </span>
+            )}
+            {blogPageWindow(page, totalPages).map((token, index) =>
+              token === "gap" ? (
+                <span key={`gap-${index}`} className="px-1" style={{ color: "var(--text-muted)" }} aria-hidden>
+                  …
+                </span>
+              ) : token === page ? (
+                <span
+                  key={token}
+                  aria-current="page"
+                  className="inline-flex h-10 min-w-10 items-center justify-center rounded-full text-sm"
+                  style={{ backgroundColor: "var(--text)", color: "var(--bg)" }}
+                >
+                  {token}
+                </span>
+              ) : (
+                <Link
+                  key={token}
+                  href={blogPageHref(token)}
+                  className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border text-sm"
+                  style={{ borderColor: "var(--border)", color: "var(--text)" }}
+                >
+                  {token}
+                </Link>
+              ),
+            )}
+            {page < totalPages ? (
+              <Link
+                href={blogPageHref(page + 1)}
+                className="inline-flex min-h-10 items-center rounded-full border px-4 text-sm"
+                style={{ borderColor: "var(--border)", color: "var(--text)" }}
+              >
+                Далее
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-10 items-center rounded-full border px-4 text-sm opacity-40" style={{ borderColor: "var(--border)", color: "var(--text)" }}>
+                Далее
+              </span>
+            )}
+          </nav>
+        ) : null}
       </div>
     </section>
   );

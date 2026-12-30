@@ -5,6 +5,7 @@ import { usePathname as useNextPathname, useRouter as useNextRouter } from "next
 import type { ComponentProps } from "react";
 import { localizePath, stripLocalePrefix, type Locale } from "@/lib/i18n/config";
 import { useLocale } from "@/lib/i18n/locale-context";
+import { withBasePath } from "@/lib/base-path";
 
 export function usePathname() {
   const pathname = useNextPathname();
@@ -38,8 +39,10 @@ export function Link({ href, ...props }: LinkProps) {
   return <NextLink href={resolved} {...props} />;
 }
 
+/** For plain `<a>` (not next/link): includes basePath. External URLs pass through. */
 export function getLocalizedHref(href: string, locale: Locale): string {
-  return localizePath(href, locale);
+  if (/^https?:\/\//i.test(href) || href.startsWith("//")) return href;
+  return withBasePath(localizePath(href, locale));
 }
 
 export function switchLocalePath(currentPath: string, target: Locale): string {

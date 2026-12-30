@@ -73,9 +73,10 @@ export function CustomCursor() {
       >
         {showWord ? (
           <span
-            className="block font-matrix text-[11px] tracking-[0.2em] whitespace-nowrap"
+            className="block whitespace-nowrap text-[11px] tracking-[0.2em]"
             style={{
-              color: hovering ? "var(--accent)" : "var(--text)",
+              color: "#171717",
+              fontFamily: "Montserrat, system-ui, sans-serif",
               transition: "color 0.15s ease",
             }}
           >
@@ -87,7 +88,7 @@ export function CustomCursor() {
             style={{
               width: hovering ? 8 : 6,
               height: hovering ? 8 : 6,
-              background: hovering ? "var(--accent)" : "var(--text)",
+              background: "#171717",
               transition: "width 0.15s, height 0.15s, background 0.15s",
             }}
           />

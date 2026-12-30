@@ -130,7 +130,7 @@ sudo certbot --nginx -d code1618.ru -d www.code1618.ru
 | Рестарт | `sudo systemctl restart studio-nextjs` |
 | Проверка Nginx | `sudo nginx -t` |
 
-Заявки в Telegram: **`TELEGRAM_BOT_TOKEN`** и **`chat_id`** задаются **только в коде** — **`frontend/src/lib/telegram.ts`**. Переменные окружения для бота **не читаются** (строки в `.env` на это не влияют). После смены токена — **`git pull`**, **`npm run build`**, **`chown`** на standalone, **`sudo systemctl restart studio-nextjs`**.
+Заявки в Telegram: **`TELEGRAM_BOT_TOKEN`** и **`TELEGRAM_CHAT_ID`** задаются только в окружении сервера, не в коде. После смены — **`npm run build`**, **`chown`** на standalone, **`sudo systemctl restart studio-nextjs`**. Старый токен, который раньше лежал в репозитории, нужно отозвать в BotFather.
 
 - Проверка: откройте **`/brief`**, отправьте форму — при успехе **`/spasibo`** и сообщение в Telegram.
 - Ошибка **503**: F12 → **Сеть** → запрос **`leads`** → **`hint`** / **`code`**; на сервере — **`journalctl`** (см. таблицу).

@@ -6,7 +6,7 @@ const SERVICE_NAME = "Тестирование ПО, сайтов и прило�
 const SERVICE_SLUG = "/services/testing";
 
 export const metadata: Metadata = {
-  title: `${SERVICE_NAME} — ручное и автоматизированное QA | ${SITE_NAME}`,
+  title: `${SERVICE_NAME} — ручное и автоматизированное QA`,
   description: `Ручное и автоматизированное тестирование сайтов, приложений, ПО и API. Проверка работ подрядчиков, QA/QC, Scrum. 20+ проектов, middle+ специалисты.`,
   keywords: [
     "тестирование ПО",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     SITE_NAME,
   ],
   openGraph: {
-    title: `${SERVICE_NAME} | ${SITE_NAME}`,
+    title: `${SERVICE_NAME}`,
     description: `Сайты, приложения, ПО, API. До 86% меньше обращений в техподдержку. S7, Т-банк, Газпромбанк.`,
     type: "website",
     url: `${SITE_URL}${SERVICE_SLUG}`,

@@ -12,8 +12,7 @@ function FillLink({ href, label }: { href: string; label: string }) {
       href={href}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="w-full flex items-center justify-between mt-6 sm:mt-8 px-5 sm:px-8 py-5 sm:py-6 md:py-7 rounded-2xl font-body text-lg sm:text-xl md:text-2xl font-semibold relative overflow-hidden transition-all duration-500"
-      style={{ border: "1px solid var(--border)" }}
+      className="lg-surface--panel w-full flex items-center justify-between mt-6 sm:mt-8 px-5 sm:px-8 py-5 sm:py-6 md:py-7 rounded-2xl font-body text-lg sm:text-xl md:text-2xl font-semibold relative overflow-hidden transition-all duration-500"
     >
       <div
         className="absolute inset-0 origin-left transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] rounded-2xl"
@@ -84,10 +83,8 @@ function ServiceRow({
     >
       <Link
         href={slug}
-        className="w-full flex items-center rounded-full cursor-pointer relative"
+        className="lg-surface--pill w-full flex items-center rounded-full cursor-pointer relative"
         style={{
-          border: "1px solid var(--border)",
-          backgroundColor: "var(--bg)",
           height: "clamp(56px, 10vw, 80px)",
         }}
       >

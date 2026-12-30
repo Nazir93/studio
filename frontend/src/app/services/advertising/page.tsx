@@ -5,7 +5,7 @@ import { AdvertisingContent } from "./content";
 const SERVICE_SLUG = "/services/advertising";
 
 export const metadata: Metadata = {
-  title: `Реклама и продвижение — таргет, контекст, SEO, SMM | ${SITE_NAME}`,
+  title: `Реклама и продвижение — таргет, контекст, SEO, SMM`,
   description:
     "Таргетированная и контекстная реклама, SEO-продвижение, SMM-стратегия и сквозная аналитика. Привлекаем клиентов и увеличиваем продажи. Студия CODE 1.618.",
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: SERVICE_SLUG },
   openGraph: {
-    title: `Реклама и продвижение | ${SITE_NAME}`,
+    title: `Реклама и продвижение`,
     description: "Таргет, контекст, SEO, SMM — от стратегии до результата с прозрачной аналитикой.",
     url: `${SITE_URL}${SERVICE_SLUG}`,
     type: "website",

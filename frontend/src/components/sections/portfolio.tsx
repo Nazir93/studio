@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useCallback, useEffect, useState } from "react";
+import { useRef, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { getPortfolioCasesNewestFirst } from "@/lib/portfolio-data";
+import type { PortfolioCase } from "@/lib/portfolio-data";
+import { useMergedPortfolioCases } from "@/lib/use-merged-portfolio";
+import { withBasePath } from "@/lib/base-path";
 import { useStickyHeaderPinned } from "@/lib/use-sticky-header-pinned";
 import { useIsDesktopLg } from "@/lib/use-is-desktop-lg";
 import { useTheme } from "@/lib/theme-context";
@@ -42,21 +44,21 @@ function tapePosterSrc(src: string | undefined): string | null {
   return src.replace(/\.(png|jpe?g)$/i, ".webp");
 }
 
-const PORTFOLIO_TAPE_ITEMS: PortfolioTapeItem[] = getPortfolioCasesNewestFirst()
-  .filter((c) => Boolean(c.heroVideo || c.heroImage))
-  .map((c) => ({
-    title: c.title,
-    subtitle: c.type,
-    tag: c.tag,
-    year: c.year,
-    area: c.area,
-    href: `/portfolio/${c.slug}`,
-    image: tapePosterSrc(c.heroImage) ?? c.heroImage ?? null,
-    video: c.heroVideo ?? null,
-  }));
+function casesToTapeItems(cases: PortfolioCase[]): PortfolioTapeItem[] {
+  return cases
+    .filter((c) => Boolean(c.heroVideo || c.heroImage))
+    .map((c) => ({
+      title: c.title,
+      subtitle: c.type,
+      tag: c.tag,
+      year: c.year,
+      area: c.area,
+      href: `/portfolio/${c.slug}`,
+      image: tapePosterSrc(c.heroImage) ?? c.heroImage ?? null,
+      video: c.heroVideo ?? null,
+    }));
+}
 
-/** Счётчик = все кейсы в ленте (у каждого есть heroImage/video) */
-const PORTFOLIO_TAPE_COUNT = PORTFOLIO_TAPE_ITEMS.length;
 
 function formatProjectCountLabel(count: number): string {
   const m10 = count % 10;
@@ -94,11 +96,8 @@ function buildPortfolioTapeColumns(items: PortfolioTapeItem[]): Column[] {
   });
 }
 
-const TAPE_COLUMNS = buildPortfolioTapeColumns(PORTFOLIO_TAPE_ITEMS);
-
 /** На телефонах и планшетах (< lg) — только превью, не весь список */
 const PORTFOLIO_HOME_PREVIEW_COUNT = 5;
-const PORTFOLIO_TAPE_ITEMS_HOME_PREVIEW = PORTFOLIO_TAPE_ITEMS.slice(0, PORTFOLIO_HOME_PREVIEW_COUNT);
 
 const SECTION_HEIGHT_VH = 200;
 const GAP = 4;
@@ -154,7 +153,7 @@ function PortfolioCell({
           <div className="h-full w-full" style={{ backgroundColor: "var(--bg)" }} />
         ) : image ? (
           <Image
-            src={image}
+            src={withBasePath(image)}
             alt=""
             fill
             className="object-cover opacity-50 transition-all duration-700 group-hover:opacity-70 group-hover:scale-[1.03]"
@@ -185,8 +184,8 @@ function PortfolioCell({
         >
           <video
             ref={videoRef}
-            src={effectiveVideo}
-            poster={image ?? undefined}
+            src={withBasePath(effectiveVideo)}
+            poster={image ? withBasePath(image) : undefined}
             muted
             loop
             playsInline
@@ -359,7 +358,7 @@ function PortfolioStackCard(cell: PortfolioTapeItem) {
       {cell.image ? (
         <div className="relative -mx-4 mb-4 aspect-[16/10] w-[calc(100%+2rem)] max-w-none overflow-hidden">
           <Image
-            src={cell.image}
+            src={withBasePath(cell.image)}
             alt=""
             fill
             className="object-cover"
@@ -443,7 +442,7 @@ function PortfolioColumn({
       style={{
         flex: col.width,
         backgroundColor: "var(--bg)",
-        borderRight: ci < TAPE_COLUMNS.length - 1 ? `${GAP}px solid var(--border)` : undefined,
+        borderRight: ci < 3 ? `${GAP}px solid var(--border)` : undefined,
       }}
     >
       <div
@@ -472,6 +471,14 @@ export function PortfolioSection() {
   const codeTypistEnabled = isDesktopLg;
   const [progress, setProgress] = useState(0);
   const rafRef = useRef(0);
+  const merged = useMergedPortfolioCases();
+  const tapeItems = useMemo(() => casesToTapeItems(merged), [merged]);
+  const tapeCount = tapeItems.length;
+  const tapeColumns = useMemo(
+    () => buildPortfolioTapeColumns(tapeItems),
+    [tapeItems],
+  );
+  const tapePreview = tapeItems.slice(0, PORTFOLIO_HOME_PREVIEW_COUNT);
 
   const handleScroll = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -498,6 +505,7 @@ export function PortfolioSection() {
     <section
       ref={sectionRef}
       id="portfolio"
+      data-nosnippet
       data-cursor-word="смотреть"
       className="relative max-lg:!h-auto max-lg:min-h-0"
       style={{ height: `${SECTION_HEIGHT_VH}vh`, backgroundColor: "var(--bg)", color: "var(--text)" }}
@@ -506,7 +514,7 @@ export function PortfolioSection() {
       {/* Разделитель секции */}
       <div
         ref={stickyHeaderRef}
-        className="sticky top-0 z-[40] flex items-center justify-between px-4 py-3 md:px-6 md:py-3.5"
+        className="studio-section-bar sticky z-30 flex items-center justify-between px-4 py-3 md:px-6 md:py-3.5"
         style={{ backgroundColor: "var(--bg)", borderBottom: "1px solid var(--border)" }}
       >
         <div className="flex min-w-0 flex-wrap items-baseline gap-2 md:gap-4">
@@ -518,7 +526,7 @@ export function PortfolioSection() {
           </h2>
           {codeTypistEnabled && headerPinned ? (
             <PinnedCodeTypist
-              text={`// портфолио: в ленте ${PORTFOLIO_TAPE_COUNT} (видео или постер)`}
+              text={`// портфолио: в ленте ${tapeCount} (видео или постер)`}
               charDelayMs={11}
             />
           ) : (
@@ -526,7 +534,7 @@ export function PortfolioSection() {
               className="max-w-[14rem] font-matrix text-[8px] uppercase leading-snug tracking-[0.22em] sm:max-w-none sm:text-[10px] sm:tracking-[0.28em] md:text-[11px]"
               style={{ color: "var(--text-muted)" }}
             >
-              {formatProjectCountLabel(PORTFOLIO_TAPE_COUNT)}
+              {formatProjectCountLabel(tapeCount)}
             </span>
           )}
         </div>
@@ -541,14 +549,14 @@ export function PortfolioSection() {
       </div>
 
       <div className="border-t lg:hidden" style={{ borderColor: "var(--border)" }}>
-        {PORTFOLIO_TAPE_ITEMS_HOME_PREVIEW.map((cell) => (
+        {tapePreview.map((cell) => (
           <PortfolioStackCard key={cell.href} {...cell} />
         ))}
         <div className="px-4 py-6 sm:px-6" style={{ borderColor: "var(--border)" }}>
           <Link
             href="/portfolio"
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border px-5 py-4 font-matrix text-[10px] uppercase tracking-[0.22em] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-[11px] sm:tracking-[0.24em]"
-            style={{ borderColor: "var(--border)", color: "var(--text)" }}
+            className="lg-surface--panel flex w-full items-center justify-center gap-2 rounded-2xl border px-5 py-4 font-matrix text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-[var(--accent)] sm:text-[11px] sm:tracking-[0.24em]"
+            style={{ color: "var(--text)" }}
           >
             Смотреть все кейсы
           </Link>
@@ -571,7 +579,7 @@ export function PortfolioSection() {
           className="relative z-10 flex h-full w-full"
           style={{ backgroundColor: "var(--bg)" }}
         >
-          {TAPE_COLUMNS.map((col, ci) => (
+          {tapeColumns.map((col, ci) => (
             <PortfolioColumn key={ci} col={col} ci={ci} progress={progress} videosEnabled={isDesktopLg} />
           ))}
         </div>

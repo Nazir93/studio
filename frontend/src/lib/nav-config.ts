@@ -3,6 +3,7 @@
  * Пункты: кейсы, услуги, ИИ/автоматизация, новости, контакты.
  */
 
+import { ACADEMY_URL } from "@/lib/constants";
 import { PORTFOLIO_SECTORS } from "@/lib/portfolio-sectors";
 
 export type NavItem = { href: string; label: string };
@@ -12,12 +13,14 @@ export type NavSection = {
   items: NavItem[];
 };
 
+const NEWS_HREF = `${ACADEMY_URL.replace(/\/$/, "")}/news`;
+
 /** Верхняя строка шапки (десктоп): без выпадающих списков — как в макете */
 export const HEADER_TOP_LINKS: NavItem[] = [
   { href: "/portfolio", label: "Кейсы" },
   { href: "/services", label: "Услуги" },
   { href: "/services/ai-automation", label: "ИИ и автоматизация" },
-  { href: "/blog", label: "Новости" },
+  { href: NEWS_HREF, label: "Новости" },
   { href: "/contacts", label: "Контакты" },
 ];
 
@@ -54,7 +57,7 @@ export const NAV_SECTIONS: NavSection[] = [
   },
   {
     label: "Новости",
-    items: [{ href: "/blog", label: "Блог студии" }],
+    items: [{ href: NEWS_HREF, label: "Новости академии" }],
   },
   {
     label: "Связь",

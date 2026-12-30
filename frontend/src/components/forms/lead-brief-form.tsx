@@ -100,7 +100,9 @@ export function LeadBriefForm({ sourceHint = null, onSuccess, variant = "modal" 
     try {
       const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
       const leadsUrl =
-        typeof window !== "undefined" ? `${window.location.origin}/api/leads` : "/api/leads";
+        typeof window !== "undefined"
+          ? `${window.location.origin}/studio/api/leads`
+          : "/studio/api/leads";
       const response = await fetch(leadsUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -330,8 +332,12 @@ export function LeadBriefForm({ sourceHint = null, onSuccess, variant = "modal" 
             </span>
             <span className="leading-snug">
               Согласен с{" "}
-              <a href="/privacy" className="underline underline-offset-2 hover:opacity-80" target="_blank" rel="noopener noreferrer">
+              <a href="/studio/privacy" className="underline underline-offset-2 hover:opacity-80" target="_blank" rel="noopener noreferrer">
                 политикой конфиденциальности
+              </a>
+              {" и "}
+              <a href="/studio/consent" className="underline underline-offset-2 hover:opacity-80" target="_blank" rel="noopener noreferrer">
+                согласием на обработку данных
               </a>
             </span>
           </label>

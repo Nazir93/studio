@@ -3,7 +3,7 @@
 import { Link, usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
 import Image from "next/image";
 import { useState, useEffect, useMemo } from "react";
-import { X, Sun, Moon, Send } from "lucide-react";
+import { X, Send } from "lucide-react";
 import { PHONE, PHONE_RAW, EMAIL, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
 import { WhatsAppGlyph, MaxMessengerIcon } from "@/components/ui/contact-channels-bar";
 import { getHeaderTopLinks, getNavSections } from "@/lib/i18n/nav";
@@ -16,9 +16,6 @@ import {
   FONT_UI_MONO_MENU_BODY,
   FONT_UI_MONO_CONTACT,
 } from "@/lib/ui-typography";
-import { useTheme } from "@/lib/theme-context";
-import { cn } from "@/lib/utils";
-
 function buildGridPath(
   cols: number, rows: number, cellW: number, cellH: number,
   startCol: number, startRow: number, seed: number
@@ -163,7 +160,6 @@ function CircuitGrid() {
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const { toggleTheme, isDark } = useTheme();
   const { locale } = useLocale();
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -193,8 +189,6 @@ export function Header() {
   const showFloatingChrome = false;
 
   const headerColor = isHome ? "#FFFFFF" : "var(--text)";
-  const headerBorderColor = isHome ? "rgba(255,255,255,0.2)" : "var(--border)";
-  const headerMutedColor = isHome ? "rgba(255,255,255,0.6)" : "var(--text-muted)";
 
   return (
     <>
@@ -211,7 +205,7 @@ export function Header() {
             aria-label={SITE_NAME}
           >
             <Image
-              src="/logo.png"
+              src="/studio/logo.png?v=11"
               alt={SITE_NAME}
               width={200}
               height={80}
@@ -221,21 +215,8 @@ export function Header() {
             />
           </Link>
 
-          {/* Right: theme toggle + hamburger */}
+          {/* Right: hamburger */}
           <div className="flex items-center gap-1.5 sm:gap-3 pointer-events-auto">
-            <button
-              onClick={toggleTheme}
-              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border"
-              style={{ borderColor: headerBorderColor, transition: "border-color 0.3s" }}
-              aria-label="Переключить тему"
-            >
-              {isDark ? (
-                <Sun size={15} style={{ color: headerMutedColor }} />
-              ) : (
-                <Moon size={15} style={{ color: headerMutedColor }} />
-              )}
-            </button>
-
             <button
               onClick={() => setIsOpen(true)}
               className="w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center gap-[5px] sm:gap-[6px]"
@@ -266,24 +247,6 @@ export function Header() {
             aria-label="Закрыть меню"
           >
             <X size={28} style={{ color: "var(--text)" }} />
-          </button>
-
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            className="fixed z-[70] flex h-12 w-12 items-center justify-center rounded-full border"
-            style={{
-              top: "max(1rem, env(safe-area-inset-top, 0px))",
-              right: "calc(3.5rem + max(1rem, env(safe-area-inset-right, 0px)))",
-              borderColor: "var(--border)",
-            }}
-            aria-label="Переключить тему"
-          >
-            {isDark ? (
-              <Sun size={16} style={{ color: "var(--text-muted)" }} />
-            ) : (
-              <Moon size={16} style={{ color: "var(--text-muted)" }} />
-            )}
           </button>
 
           <nav className="container mx-auto pt-16 sm:pt-20 pb-4 sm:pb-6 flex flex-col min-h-full safe-bottom">
@@ -318,7 +281,7 @@ export function Header() {
             {/* CTA + contacts */}
             <div className="pt-4 sm:pt-6 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
               <a
-                href="/brief?source=header-menu"
+                href={getLocalizedHref("/brief?source=header-menu", locale)}
                 onClick={() => setIsOpen(false)}
                 className={`block w-full mt-2 sm:mt-4 py-3 sm:py-5 ${FONT_UI_AKONY_CTA} text-center rounded-full mb-4 sm:mb-5 min-h-[48px] border transition-colors duration-300 hover:opacity-95 sm:min-h-[52px]`}
                 style={{
@@ -392,47 +355,33 @@ export function Header() {
 }
 
 export function NavBar() {
-  const { isDark, toggleTheme } = useTheme();
   const { locale } = useLocale();
   const pathname = usePathname();
   const headerTopLinks = useMemo(() => getHeaderTopLinks(locale), [locale]);
-  const isHome = pathname === "/";
-  /** Главная: шапка в потоке страницы, сплошной фон — без sticky и без «стекла» поверх баннера */
-  const stickyBar = !isHome;
-
   return (
     <div
-      className={cn(
-        "z-40 border-b border-[var(--border)]",
-        isHome
-          ? "relative safe-top"
-          : "safe-sticky-top sticky top-0 backdrop-blur-md transition-[background-color,backdrop-filter,border-color] duration-300"
-      )}
-      style={{
-        backgroundColor: stickyBar
-          ? isDark
-            ? "rgba(10,10,10,0.9)"
-            : "rgba(255,255,255,0.9)"
-          : "var(--bg)",
-      }}
+      className="studio-topbar safe-sticky-top sticky top-0 z-40 border-b border-[var(--border)] backdrop-blur-md transition-[background-color,backdrop-filter,border-color] duration-300"
     >
-      <div className="container mx-auto flex items-center justify-between py-2.5 sm:py-3 md:py-4">
-        {/* Left: logo + contacts */}
-        <div className="flex items-center gap-4 sm:gap-6">
+      <div className="studio-topbar-row flex items-center justify-between">
+        {/* Left: logo + brand + contacts */}
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5 md:gap-6">
           <a
             href={getLocalizedHref("/", locale)}
-            className="flex h-8 shrink-0 items-center sm:h-9"
+            className="brand-mark flex h-10 min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
             aria-label={SITE_NAME}
           >
             <Image
-              src="/logo.png"
-              alt={SITE_NAME}
+              src="/studio/logo.png?v=11"
+              alt=""
               width={200}
               height={80}
               priority
-              className="h-8 w-auto max-w-[5rem] object-contain object-left sm:h-9 sm:max-w-[6rem]"
+              className="studio-topbar-logo w-auto object-contain object-left"
               sizes="96px"
             />
+            <span className="brand-shine truncate text-[15px] font-normal leading-[1.15] tracking-[-0.015em] sm:text-[16px]">
+              {SITE_NAME}
+            </span>
           </a>
           <div className={`hidden sm:flex items-center gap-2 sm:gap-3 ${FONT_UI_MONO_CONTACT}`} style={{ color: "var(--text-muted)" }}>
             <a href={`tel:${PHONE_RAW}`} className="shrink-0 whitespace-nowrap hover:opacity-100 transition-opacity">
@@ -452,13 +401,15 @@ export function NavBar() {
 
         {/* Плоские ссылки + тема (как в макете: Кейсы · Услуги · …) */}
         <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7 min-w-0 flex-1 justify-end">
-          <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 xl:gap-x-5">
+          <div className="flex min-w-0 flex-nowrap items-center justify-end gap-x-3 gap-y-1 xl:gap-x-5">
             {headerTopLinks.map((item) => {
+              const external = /^https?:\/\//i.test(item.href);
               const pathOnly = item.href.split("?")[0];
               const isActive =
-                pathOnly === "/"
+                !external &&
+                (pathOnly === "/"
                   ? pathname === "/"
-                  : pathname === pathOnly || pathname.startsWith(`${pathOnly}/`);
+                  : pathname === pathOnly || pathname.startsWith(`${pathOnly}/`));
               return (
                 <a
                   key={item.href}
@@ -472,33 +423,10 @@ export function NavBar() {
             })}
           </div>
 
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            className="ml-2 w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border)] transition-colors"
-            aria-label="Переключить тему"
-          >
-            {isDark ? (
-              <Sun size={14} style={{ color: "var(--text-muted)" }} />
-            ) : (
-              <Moon size={14} style={{ color: "var(--text-muted)" }} />
-            )}
-          </button>
         </nav>
 
-        {/* Mobile: theme + hamburger */}
+        {/* Mobile: hamburger. */}
         <div className="lg:hidden flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-[var(--border)]"
-            aria-label="Переключить тему"
-          >
-            {isDark ? (
-              <Sun size={14} style={{ color: "var(--text-muted)" }} />
-            ) : (
-              <Moon size={14} style={{ color: "var(--text-muted)" }} />
-            )}
-          </button>
           <button
             onClick={() => window.dispatchEvent(new Event("open-mobile-menu"))}
             className="w-10 h-10 flex flex-col items-center justify-center gap-[4px]"

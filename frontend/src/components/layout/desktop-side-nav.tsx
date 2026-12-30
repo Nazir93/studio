@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight, Send, Sun, Moon } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import { SOCIAL_LINKS, PHONE, PHONE_RAW, EMAIL } from "@/lib/constants";
 import { WhatsAppGlyph, MaxMessengerIcon } from "@/components/ui/contact-channels-bar";
 import { NAV_SECTIONS } from "@/lib/nav-config";
@@ -11,7 +11,6 @@ import {
   FONT_UI_MONO_MENU_BODY,
   FONT_UI_MONO_CONTACT,
 } from "@/lib/ui-typography";
-import { useTheme } from "@/lib/theme-context";
 
 const socialBtnClass =
   "w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-300 hover:scale-110 shrink-0";
@@ -51,7 +50,6 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
   const [btnHovered, setBtnHovered] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const { isDark, toggleTheme } = useTheme();
 
   const handleEnter = (label: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -74,17 +72,16 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
         }}
       >
         <div
-          className="backdrop-blur-xl border-t"
+          className="studio-side-chrome backdrop-blur-xl border-t"
           style={{
-            backgroundColor: isDark ? "rgba(10,10,10,0.92)" : "rgba(255,255,255,0.92)",
             borderColor: "var(--border)",
           }}
         >
           <div className="container mx-auto flex items-center justify-between py-3">
-            <a href="/" className="flex h-8 shrink-0 items-center sm:h-9">
+            <a href="/studio" className="flex h-8 shrink-0 items-center sm:h-9">
               <Image
-                src="/logo.png"
-                alt="CODE1618"
+                src="/studio/logo.png?v=11"
+                alt="CODE 1.618"
                 width={200}
                 height={80}
                 priority
@@ -118,9 +115,8 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
                   {openSection === section.label && (
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 pb-3">
                       <div
-                        className={`py-2 backdrop-blur-xl ${section.label === "Кейсы" ? "min-w-[min(100vw-2rem,320px)]" : "min-w-[240px]"}`}
+                        className={`studio-side-menu py-2 backdrop-blur-xl ${section.label === "Кейсы" ? "min-w-[min(100vw-2rem,320px)]" : "min-w-[240px]"}`}
                         style={{
-                          backgroundColor: isDark ? "rgba(20,20,20,0.95)" : "rgba(255,255,255,0.95)",
                           border: "1px solid var(--border)",
                           borderRadius: "12px",
                         }}
@@ -150,18 +146,6 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
                 </div>
               ))}
 
-              <button
-                onClick={toggleTheme}
-                className="ml-2 w-9 h-9 rounded-full flex items-center justify-center border transition-colors"
-                style={{ borderColor: "var(--border)" }}
-                aria-label="Переключить тему"
-              >
-                {isDark ? (
-                  <Sun size={14} style={{ color: "var(--text-muted)" }} />
-                ) : (
-                  <Moon size={14} style={{ color: "var(--text-muted)" }} />
-                )}
-              </button>
             </nav>
           </div>
         </div>
@@ -169,14 +153,13 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
 
       {/* ═══ Правый столбец на всю высоту окна ═══ */}
       <div
-        className="fixed inset-y-0 right-0 z-[45] hidden h-[100dvh] min-h-0 w-[60px] flex-col border-l border-[var(--border)] transition-all duration-500 lg:flex"
+        className="studio-side-chrome fixed inset-y-0 right-0 z-[45] hidden h-[100dvh] min-h-0 w-[60px] flex-col border-l border-[var(--border)] transition-all duration-500 lg:flex"
         style={{
           paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))",
           paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
           opacity: visible ? 1 : 0,
           transform: visible ? "translateX(0)" : "translateX(100%)",
           pointerEvents: visible ? "auto" : "none",
-          backgroundColor: isDark ? "rgba(10,10,10,0.92)" : "rgba(255,255,255,0.92)",
           backdropFilter: "blur(16px)",
         }}
       >
@@ -225,7 +208,7 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
           </div>
 
           <a
-            href="/brief?source=side-nav"
+            href="/studio/brief?source=side-nav"
             onMouseEnter={() => setBtnHovered(true)}
             onMouseLeave={() => setBtnHovered(false)}
             className="flex min-h-0 min-w-0 flex-1 items-center justify-center py-2 transition-all duration-300"
@@ -235,7 +218,7 @@ export function DesktopSideNav({ visible }: { visible: boolean }) {
             }}
           >
             <span
-              className={`font-akony text-[9px] uppercase tracking-[0.14em] transition-colors duration-300 flex items-center gap-2`}
+              className={`text-[12px] font-semibold tracking-[-0.01em] transition-colors duration-300 flex items-center gap-2`}
               style={{ color: btnHovered ? "var(--accent)" : "var(--text-muted)" }}
             >
               Обсудить проект

@@ -16,7 +16,7 @@ const TERMINAL_LINES = [
   { type: "input" as const, text: "$ npm run build" },
   { type: "output" as const, text: "" },
   { type: "output" as const, text: "✓ Compiled successfully" },
-  { type: "output" as const, text: "→ Ready — http://localhost:3000" },
+  { type: "output" as const, text: "→ Ready — https://code1618.net/studio" },
 ];
 
 function TerminalHeroAnimation() {

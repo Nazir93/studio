@@ -1,106 +1,241 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { FONT_UI_MONO_NAV } from "@/lib/ui-typography";
-import { usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useLocale, useMessages } from "@/lib/i18n/locale-context";
+import { LiquidGlassFilter, useLiquidRefraction } from "@/components/liquid-glass";
 
-const NAV_HREFS = ["/", "/services", "/portfolio", "/contacts"] as const;
+type NavItem = {
+  id: string;
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  match: (pathname: string) => boolean;
+};
 
-const NAV_ICONS = [
-  (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none h-5 w-5 shrink-0">
+const ICON = "pointer-events-none h-5 w-5 shrink-0";
+
+const ICONS = {
+  home: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={ICON} aria-hidden>
       <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
       <polyline points="9 22 9 12 15 12 15 22" />
     </svg>
   ),
-  (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none h-5 w-5 shrink-0">
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
+  cases: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={ICON} aria-hidden>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
     </svg>
   ),
-  (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none h-5 w-5 shrink-0">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <circle cx="8.5" cy="8.5" r="1.5" />
-      <path d="M21 15l-5-5L5 21" />
+  services: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={ICON} aria-hidden>
+      <path d="M4 7h16M4 12h10M4 17h13" />
     </svg>
   ),
-  (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none h-5 w-5 shrink-0">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
+  ai: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={ICON} aria-hidden>
+      <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" />
+      <path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15z" />
     </svg>
   ),
-];
+  contacts: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={ICON} aria-hidden>
+      <path d="M4 6h16v12H4z" />
+      <path d="M4 7l8 6 8-6" />
+    </svg>
+  ),
+};
 
-export function MobileBottomNav() {
-  const pathname = usePathname();
-  const { locale } = useLocale();
-  const nav = useMessages().nav;
-  const navLabels = useMemo(
-    () => [nav.home, nav.services, nav.portfolio, nav.contacts],
-    [nav]
-  );
-  const navItems = useMemo(
-    () =>
-      NAV_HREFS.map((href, i) => ({
-        href,
-        label: navLabels[i],
-        icon: NAV_ICONS[i],
-      })),
-    [navLabels]
-  );
-  const [footerVisible, setFooterVisible] = useState(false);
+function useDockCollapseOnScroll(threshold = 8) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  const expand = useCallback(() => {
+    setCollapsed(false);
+  }, []);
 
   useEffect(() => {
-    const footer = document.getElementById("site-footer");
-    if (!footer) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        setFooterVisible(entry.isIntersecting);
+    const last = new WeakMap<EventTarget, number>();
+    let raf = 0;
+    let pending: boolean | null = null;
+    const collapseAfter = Math.max(threshold, 12);
+    const expandAfter = Math.max(threshold + 10, 22);
+
+    const commit = (next: boolean) => {
+      pending = next;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (pending == null) return;
+        const value = pending;
+        pending = null;
+        setCollapsed(value);
+      });
+    };
+
+    const onScroll = (e: Event) => {
+      const target = e.target;
+      const el =
+        target === document || target === window
+          ? document.scrollingElement
+          : (target as Element);
+      if (!el || !(el instanceof Element)) return;
+      if (el.closest("nav.lg-dock")) return;
+      if (el.scrollHeight - el.clientHeight < 40) return;
+      const y = el.scrollTop;
+      const key = el as EventTarget;
+      if (!last.has(key)) last.set(key, y);
+      const delta = y - (last.get(key) as number);
+      if (y < 24) {
+        last.set(key, y);
+        commit(false);
+        return;
+      }
+      if (delta >= collapseAfter) {
+        last.set(key, y);
+        commit(true);
+      } else if (delta <= -expandAfter) {
+        last.set(key, y);
+        commit(false);
+      }
+    };
+
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      cancelAnimationFrame(raf);
+    };
+  }, [threshold]);
+
+  return { collapsed, expand };
+}
+
+/** Studio sections. Product switching stays in the top brand menu. */
+export function MobileBottomNav() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const nav = useMessages().nav;
+  const locale = useLocale();
+  const { collapsed, expand } = useDockCollapseOnScroll();
+  const refract = useLiquidRefraction();
+  const navItems = useMemo<NavItem[]>(
+    () => [
+      {
+        id: "home",
+        href: "/",
+        label: nav.home,
+        icon: ICONS.home,
+        match: (path) => path === "/" || path === "",
       },
-      { threshold: 0, rootMargin: "0px 0px 48px 0px" }
-    );
-    io.observe(footer);
-    return () => io.disconnect();
+      {
+        id: "cases",
+        href: "/portfolio",
+        label: nav.portfolio,
+        icon: ICONS.cases,
+        match: (path) => path === "/portfolio" || path.startsWith("/portfolio/"),
+      },
+      {
+        id: "services",
+        href: "/services",
+        label: nav.services,
+        icon: ICONS.services,
+        match: (path) =>
+          (path === "/services" || path.startsWith("/services/")) &&
+          !path.startsWith("/services/ai-automation"),
+      },
+      {
+        id: "ai",
+        href: "/services/ai-automation",
+        label: locale === "en" ? "AI" : "ИИ",
+        icon: ICONS.ai,
+        match: (path) => path.startsWith("/services/ai-automation"),
+      },
+      {
+        id: "contacts",
+        href: "/contacts",
+        label: nav.contacts,
+        icon: ICONS.contacts,
+        match: (path) =>
+          path === "/contacts" ||
+          path.startsWith("/contacts/") ||
+          path === "/brief" ||
+          path.startsWith("/brief/"),
+      },
+    ],
+    [locale, nav]
+  );
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
   }, [pathname]);
+
+  const onItemClick = (e: MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!item.match(pathname)) return;
+    e.preventDefault();
+    if (pathname === item.href) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    router.push(item.href, { scroll: true });
+  };
 
   return (
     <nav
       className={cn(
-        "mobile-bottom-nav-shell fixed bottom-0 left-0 right-0 z-50 border-t safe-bottom lg:hidden",
-        "transition-[transform,opacity] duration-300 ease-out",
-        footerVisible && "pointer-events-none translate-y-full opacity-0"
+        "lg-dock fixed z-50 lg:hidden",
+        refract && "lg-refract",
+        collapsed && "is-collapsed"
       )}
-      style={{ borderColor: "var(--border)" }}
-      aria-hidden={footerVisible}
+      aria-label="Навигация"
+      aria-expanded={!collapsed}
     >
-      <div className="flex items-stretch justify-around">
+      <LiquidGlassFilter />
+      <span className="lg-lens" aria-hidden />
+      <span className="lg-shine" aria-hidden />
+      <button
+        type="button"
+        className="lg-dock-mark"
+        aria-label="Открыть навигацию"
+        aria-hidden={!collapsed}
+        tabIndex={collapsed ? 0 : -1}
+        onClick={expand}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/studio/logo.png?v=11" alt="" width={52} height={52} draggable={false} />
+      </button>
+      <div
+        className="lg-dock-tabs"
+        aria-hidden={collapsed || undefined}
+        inert={collapsed || undefined}
+      >
+        <span
+          className="lg-dock-indicator"
+          aria-hidden
+          style={{
+            left: `calc(${(Math.max(0, navItems.findIndex((item) => item.match(pathname))) + 0.5) * (100 / navItems.length)}% - 22px)`,
+          }}
+        />
         {navItems.map((item) => {
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const isActive = item.match(pathname);
 
           return (
-            <a
-              key={item.href}
-              href={getLocalizedHref(item.href, locale)}
-              className="relative z-10 flex min-h-[48px] min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 px-1 py-2 transition-colors duration-200 sm:min-h-[52px]"
-              style={{
-                color: isActive ? "var(--accent)" : "var(--text-muted)",
-              }}
+            <Link
+              key={item.id}
+              href={item.href}
+              className={cn("lg-dock-item", isActive && "is-active")}
+              aria-current={isActive ? "page" : undefined}
+              aria-label={item.label}
+              title={item.label}
+              onClick={(e) => onItemClick(e, item)}
             >
               {item.icon}
-              <span className={`${FONT_UI_MONO_NAV} w-full truncate text-center tracking-[0.14em]`}>
+              <span className={`${FONT_UI_MONO_NAV} lg-dock-label w-full truncate text-center`}>
                 {item.label}
               </span>
-            </a>
+            </Link>
           );
         })}
       </div>

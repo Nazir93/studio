@@ -1,0 +1,11 @@
+Contact: mailto:info@code1618.net
+Contact: https://code1618.net/studio/contacts
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ru, en
+Canonical: https://code1618.net/studio/.well-known/security.txt
+Policy: https://code1618.net/studio/privacy
+Hiring: https://code1618.net/studio/contacts
+
+# CODE 1.618 is a software studio. Portfolio case pages are project
+# documentation, not official brand / bank / payment properties.
+# Report phishing false positives: https://safebrowsing.google.com/safebrowsing/report_error/

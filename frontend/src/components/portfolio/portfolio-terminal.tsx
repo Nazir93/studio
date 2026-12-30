@@ -76,7 +76,7 @@ export function PortfolioTerminal({ projects }: { projects: PortfolioCase[] }) {
 
   const openSelected = useCallback(() => {
     const p = filtered[selectedIdx];
-    if (p) window.location.href = `/portfolio/${p.slug}`;
+    if (p) window.location.href = `/studio/portfolio/${p.slug}`;
   }, [filtered, selectedIdx]);
 
   useEffect(() => {

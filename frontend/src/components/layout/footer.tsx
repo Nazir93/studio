@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { usePathname, getLocalizedHref } from "@/lib/i18n/navigation";
 import { ArrowRight } from "lucide-react";
-import { SITE_NAME, SITE_BRAND_MARK, SITE_DOMAIN, PHONE, PHONE_RAW, EMAIL, SOCIAL_LINKS, ACADEMY_URL } from "@/lib/constants";
+import { SITE_NAME, SITE_TAGLINE, PHONE, PHONE_RAW, EMAIL, SOCIAL_LINKS, PUBLIC_CONTACTS, ACADEMY_URL } from "@/lib/constants";
 import { FONT_UI_AKONY_CTA_LARGE } from "@/lib/ui-typography";
 import { cn } from "@/lib/utils";
+import { ContactIcon } from "@/components/layout/contact-icon";
 import { useLocale, useMessages } from "@/lib/i18n/locale-context";
 
 export function Footer() {
@@ -68,25 +69,41 @@ export function Footer() {
         </a>
       </div>
 
-      {/* Название бренда — читаемо CODE1618 */}
       <div className="container mx-auto px-4 pb-4 sm:px-6 sm:pb-5 md:px-8 md:pb-6">
         <h2
           className="m-0 w-full font-akony font-normal uppercase leading-[0.92] tracking-[0.08em] sm:tracking-[0.1em] select-none text-[clamp(1.05rem,4.8vw,3rem)] sm:text-[clamp(1.2rem,4.2vw,3.25rem)] md:text-[clamp(1.35rem,3.5vw,3.5rem)]"
           style={{ color: "var(--text)" }}
         >
-          {SITE_BRAND_MARK}
+          {SITE_NAME}
         </h2>
         <p
           className="mt-2 font-matrix text-[9px] uppercase tracking-[0.22em] sm:text-[10px]"
           style={{ color: "var(--text-muted)" }}
         >
-          {SITE_NAME}
+          {SITE_TAGLINE}
         </p>
+
+        <ul className="mt-5 flex flex-wrap gap-2 list-none p-0">
+          {[...PUBLIC_CONTACTS, { label: EMAIL, href: `mailto:${EMAIL}`, icon: "mail" as const }].map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                {...(item.icon === "mail" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                aria-label={item.label}
+                title={item.label}
+                className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border text-[var(--text)] transition-colors duration-200 hover:bg-[var(--text)] hover:text-[var(--bg)]"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <ContactIcon name={item.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Bottom bar — на мобильных отступ под фикс. таббар, иначе © уезжает под Navbar */}
       <div
-        className="border-t max-lg:pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))]"
+        className="border-t max-lg:pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"
         style={{ borderColor: "var(--border)" }}
       >
         <div className="container mx-auto py-4 sm:py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 lg:safe-bottom">
@@ -101,16 +118,6 @@ export function Footer() {
             className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 text-[10px] sm:text-xs uppercase tracking-[0.1em]"
             style={{ color: "var(--text-muted)" }}
           >
-            {SOCIAL_LINKS.telegram && (
-              <a
-                href={SOCIAL_LINKS.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors duration-200 hover:text-[var(--text)]"
-              >
-                Telegram
-              </a>
-            )}
             {SOCIAL_LINKS.whatsapp && (
               <a
                 href={SOCIAL_LINKS.whatsapp}
@@ -133,8 +140,6 @@ export function Footer() {
             )}
             <a
               href={ACADEMY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="transition-colors duration-200 hover:text-[var(--text)]"
             >
               {nav.academy}
@@ -143,7 +148,19 @@ export function Footer() {
               href={getLocalizedHref("/privacy", locale)}
               className="transition-colors duration-200 hover:text-[var(--text)]"
             >
-              {f.privacy} · {SITE_DOMAIN}
+              {f.privacy}
+            </a>
+            <a
+              href={getLocalizedHref("/cookies", locale)}
+              className="transition-colors duration-200 hover:text-[var(--text)]"
+            >
+              Cookie
+            </a>
+            <a
+              href={getLocalizedHref("/consent", locale)}
+              className="transition-colors duration-200 hover:text-[var(--text)]"
+            >
+              Согласие
             </a>
             <a
               href={`mailto:${EMAIL}`}

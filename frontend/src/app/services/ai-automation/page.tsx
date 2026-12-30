@@ -5,7 +5,7 @@ import { AiAutomationContent } from "./content";
 const SERVICE_SLUG = "/services/ai-automation";
 
 export const metadata: Metadata = {
-  title: `ИИ, Monday.com и цифровые сотрудники | ${SITE_NAME}`,
+  title: `ИИ, Monday.com и цифровые сотрудники`,
   description:
     "Внедрение Monday.com, настройка процессов, AI-ассистенты и роботизация рутины для маркетинга, продаж и операционки. Студия CODE 1.618.",
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: SERVICE_SLUG },
   openGraph: {
-    title: `ИИ и автоматизация | ${SITE_NAME}`,
+    title: `ИИ и автоматизация`,
     description: "Monday.com, процессы, AI-сотрудники и роботизация для вашей команды.",
     url: `${SITE_URL}${SERVICE_SLUG}`,
     type: "website",

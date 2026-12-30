@@ -1,18 +1,32 @@
+"use client";
+
 import Script from "next/script";
+import { useEffect, useState } from "react";
+import { COOKIE_CONSENT_EVENT, analyticsAllowed } from "@/lib/cookie-consent";
 
 /** ID счётчиков из .env — без базы данных */
 function getPublicIds() {
-  const ymId = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.trim() || "";
+  const ymId = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.trim() || "111307297";
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
   return { ymId, gaId };
 }
 
 /**
  * Яндекс.Метрика + опционально GA.
- * Скрипт afterInteractive — не блокирует FCP; webvisor/ecommerce как в кабинете Метрики.
+ * Счётчики включаются только после согласия на аналитику.
  */
-export async function AnalyticsScripts() {
+export function AnalyticsScripts() {
   const { ymId, gaId } = getPublicIds();
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setAllowed(analyticsAllowed());
+    sync();
+    window.addEventListener(COOKIE_CONSENT_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
+  }, []);
+
+  if (!allowed) return null;
 
   return (
     <>

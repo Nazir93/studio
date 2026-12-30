@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, useLayoutEffect } from "react";
+import { createContext, useContext, useLayoutEffect } from "react";
 
 type Theme = "dark" | "light";
 
@@ -13,51 +13,36 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
-  isDark: true,
+  isDark: false,
 });
 
-function readStoredTheme(): Theme | null {
-  if (typeof window === "undefined") return null;
+function applyLight() {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", "light");
+  root.style.colorScheme = "light";
+  root.style.background = "#fafafa";
   try {
-    const v = localStorage.getItem(STORAGE_KEY);
-    if (v === "dark" || v === "light") return v;
+    localStorage.setItem(STORAGE_KEY, "light");
+    localStorage.setItem("ah_theme", "light");
   } catch {
     /* ignore */
   }
-  return null;
-}
-
-function applyDom(theme: Theme) {
-  document.documentElement.setAttribute("data-theme", theme);
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    document.cookie = "ah_theme=light;path=/;max-age=31536000;samesite=lax";
   } catch {
     /* ignore */
   }
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-
   useLayoutEffect(() => {
-    const stored = readStoredTheme();
-    const initial = stored ?? "dark";
-    setTheme(initial);
-    applyDom(initial);
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      applyDom(next);
-      return next;
-    });
+    applyLight();
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, isDark: theme === "dark" }}>
+    <ThemeContext.Provider value={{ theme: "light", toggleTheme: () => {}, isDark: false }}>
       {children}
     </ThemeContext.Provider>
   );

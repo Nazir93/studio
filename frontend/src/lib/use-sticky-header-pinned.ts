@@ -13,7 +13,8 @@ export function useStickyHeaderPinned<T extends HTMLElement>(ref: RefObject<T | 
     let raf = 0;
     const update = () => {
       const r = el.getBoundingClientRect();
-      const stuck = r.top <= 1 && r.top >= -3;
+      const pinTop = Number.parseFloat(getComputedStyle(el).top) || 0;
+      const stuck = r.top <= pinTop + 1 && r.top >= pinTop - 3;
       setPinned((p) => (p !== stuck ? stuck : p));
     };
 

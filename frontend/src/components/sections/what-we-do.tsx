@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Clapperboard, Palette, Pyramid } from "lucide-react";
 import { useIsDesktopLg } from "@/lib/use-is-desktop-lg";
+import { withBasePath } from "@/lib/base-path";
 
 /** Демо и интерактивы — пополняется. */
 export const SHOWCASE_ITEMS = [
@@ -14,7 +15,7 @@ export const SHOWCASE_ITEMS = [
       "Кадры по скроллу, HUD, фоновое видео и газетная полоса — демо визуального языка студии.",
     href: "/gallery/film-reel",
     icon: "film" as const,
-    previewVideo: "/videos/film-old-movies-effects.mp4",
+    previewVideo: withBasePath("/videos/film-old-movies-effects.mp4"),
   },
   {
     id: "ancient",
@@ -24,7 +25,7 @@ export const SHOWCASE_ITEMS = [
       "Альтернативная страница UX/UI: палео-контакт, Розеттский камень, кипу, каналы орошения — интерактивная витрина дизайна.",
     href: "/services/ux-ui-design/ancient",
     icon: "ancient" as const,
-    previewVideo: "/videos/ancient-paleo.mp4",
+    previewVideo: withBasePath("/videos/ancient-paleo.mp4"),
   },
   {
     id: "artistic",
@@ -55,11 +56,9 @@ function ShowcaseCell({ item, previewVideosEnabled }: { item: ShowcaseItem; prev
     <Link
       href={item.href}
       data-cursor-word="смотреть"
-      className="group relative flex min-h-[280px] shrink-0 flex-col justify-between overflow-hidden border p-4 transition-[border-color,box-shadow] sm:min-h-[300px] md:p-5"
+      className="lg-surface--panel group relative flex min-h-[280px] shrink-0 flex-col justify-between overflow-hidden border p-4 transition-[border-color,box-shadow] sm:min-h-[300px] md:p-5"
       style={{
         aspectRatio: "9 / 13",
-        borderColor: "var(--border)",
-        backgroundColor: "var(--bg-secondary)",
       }}
     >
       {showVideo ? (

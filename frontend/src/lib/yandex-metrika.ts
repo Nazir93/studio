@@ -12,10 +12,9 @@ declare global {
 }
 
 function getMetrikaId(): number | null {
-  const raw = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.trim();
-  if (!raw) return null;
+  const raw = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.trim() || "111307297";
   const id = Number(raw);
-  return Number.isFinite(id) ? id : null;
+  return Number.isFinite(id) && id > 0 ? id : null;
 }
 
 /**

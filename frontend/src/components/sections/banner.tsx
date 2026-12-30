@@ -11,14 +11,50 @@ import { cn } from "@/lib/utils";
 import { NeuralNetworkCanvas } from "@/components/effects/neural-network-canvas";
 import { useMessages } from "@/lib/i18n/locale-context";
 
-/** Заголовок баннера: один ритм; на lg+ крупнее, чем на планшете */
-const BANNER_GHOST_MEASURE_CLASS =
-  "font-akony text-[clamp(0.95rem,3.8vw,2.2rem)] font-normal leading-[0.9] tracking-[0.02em] uppercase " +
-  "sm:text-[clamp(1.05rem,3.2vw,2.5rem)] md:text-[clamp(1.12rem,2.6vw,2.85rem)] " +
-  "lg:text-[clamp(1.45rem,3.15vw,4rem)] xl:text-[clamp(1.55rem,2.95vw,4.35rem)] 2xl:text-[clamp(1.65rem,2.85vw,4.85rem)]";
+/** Заголовок баннера: AKONY + металлическое переливание. Размер задаёт fit-to-width. */
+const BANNER_TITLE_CLASS =
+  "banner-title-shine banner-hero-title font-bold leading-[1.25] tracking-[-0.02em] whitespace-nowrap";
+
+function useBannerTitleFit(fitKey: string) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [fontPx, setFontPx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const measure = measureRef.current;
+    if (!box || !measure) return;
+    const lines = fitKey.split("\0").filter(Boolean);
+
+    const fit = () => {
+      const available = box.clientWidth;
+      if (available < 48) return;
+      measure.style.fontSize = "100px";
+      let widest = 0;
+      for (const line of lines) {
+        measure.textContent = line;
+        widest = Math.max(widest, measure.scrollWidth);
+      }
+      if (widest <= 0) return;
+      const fitted = (available / widest) * 100;
+      const vw = window.innerWidth;
+      /* Как заголовок биржи: 22 / 26 / 30, строка не растягивается на всю ширину. */
+      const target = vw < 640 ? 22 : vw < 768 ? 26 : 30;
+      setFontPx(Math.min(fitted, target));
+    };
+
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    void (document.fonts?.ready ?? Promise.resolve()).then(fit);
+    fit();
+    return () => ro.disconnect();
+  }, [fitKey]);
+
+  return { boxRef, measureRef, fontPx };
+}
 
 const SWITCH_SOUND = "/sounds/banner-switch.mp3";
-const OFFER_LOGO = "/logo.png";
+const OFFER_LOGO = "/studio/logo.png?v=11";
 
 /** CTA «Обсудить проект»: моб. — обычная кнопка; lg+ — круг с лого */
 function BannerOfferCircle() {
@@ -27,15 +63,11 @@ function BannerOfferCircle() {
       href="/brief?source=banner-offer"
       prefetch
       scroll
-      className="group relative z-[1] ml-auto block w-full max-w-sm shrink-0 overflow-hidden rounded-full border text-center transition-[border-color,box-shadow,transform] hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:max-w-xs lg:ml-0 lg:-translate-x-3 lg:aspect-square lg:h-[min(11.5rem,22vw)] lg:w-[min(11.5rem,22vw)] lg:min-h-[10.5rem] lg:min-w-[10.5rem] lg:max-w-none xl:-translate-x-5"
-      style={{
-        borderColor: "var(--border)",
-        boxShadow: "0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 12px 32px rgba(0,0,0,0.22)",
-      }}
+      className="lg-surface--pill group relative z-[1] ml-auto block w-full max-w-sm shrink-0 overflow-hidden rounded-[10px] border text-center transition-[border-color,box-shadow,transform] hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:max-w-xs lg:ml-0 lg:-translate-x-3 lg:aspect-square lg:rounded-full lg:h-[min(11.5rem,22vw)] lg:w-[min(11.5rem,22vw)] lg:min-h-[10.5rem] lg:min-w-[10.5rem] lg:max-w-none xl:-translate-x-5"
       aria-label="Обсудить проект — бриф"
     >
       {/* Мобильные / планшеты: одна кнопка, без лого */}
-      <span className="flex min-h-[3rem] w-full items-center justify-center bg-[var(--bg-secondary)] px-5 py-3.5 font-akony text-[13px] font-normal uppercase leading-none tracking-[0.1em] text-[var(--text)] active:opacity-95 lg:hidden">
+      <span className="flex min-h-[3rem] w-full items-center justify-center px-5 py-3.5 text-[15px] font-semibold leading-none tracking-[-0.01em] text-[var(--text)] active:opacity-95 lg:hidden">
         Обсудить проект
       </span>
 
@@ -53,7 +85,7 @@ function BannerOfferCircle() {
           className="pointer-events-none absolute left-1/2 top-1/2 z-[2] flex aspect-square w-[54%] max-w-[7.25rem] min-w-[4.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black px-2 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] sm:min-w-[5rem] md:max-w-[8rem]"
           aria-hidden
         >
-          <span className="flex flex-col items-center gap-[0.45em] font-akony text-center font-normal uppercase leading-none tracking-[0.02em] text-[clamp(0.36rem,1.35vw,0.52rem)] text-white sm:gap-[0.52em] sm:text-[clamp(0.4rem,1.2vw,0.58rem)] md:gap-[0.58em] md:text-[clamp(0.44rem,1.1vw,0.62rem)]">
+          <span className="flex flex-col items-center gap-[0.45em] text-center font-semibold leading-none tracking-[-0.01em] text-[clamp(0.55rem,1.6vw,0.72rem)] text-white sm:gap-[0.52em] sm:text-[clamp(0.58rem,1.4vw,0.78rem)] md:gap-[0.58em] md:text-[clamp(0.62rem,1.3vw,0.82rem)]">
             <span className="block">Обсудить</span>
             <span className="block">проект</span>
           </span>
@@ -130,6 +162,12 @@ export function BannerSection() {
   const active = SLIDES[activeIdx];
   const allowHeavyMedia = useIsDesktopLg();
   const { isDark } = useTheme();
+  const { boxRef, measureRef, fontPx } = useBannerTitleFit(
+    `${active.title}\0${active.titleGhost}`,
+  );
+  const titleFitStyle = fontPx
+    ? ({ fontSize: `${fontPx}px` } as const)
+    : undefined;
 
   /** Предзагрузка маршрутов разделов — быстрее тап по вкладкам на мобильных */
   useEffect(() => {
@@ -171,23 +209,6 @@ export function BannerSection() {
         color: "var(--text)",
       }}
     >
-      {/* Лёгкая текстура */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.04] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        }}
-      />
-
-      {/* Тонкие горизонтальные линии */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(0deg, transparent, transparent 3px, var(--text) 3px, var(--text) 4px)",
-        }}
-      />
-
       {/* Нейросеть на canvas — как на /services/ai-automation */}
       {allowHeavyMedia ? <NeuralNetworkCanvas /> : null}
 
@@ -216,8 +237,8 @@ export function BannerSection() {
                 aria-hidden
               />
               <Image
-                src="/logo.png"
-                alt="CODE1618"
+                src="/studio/logo.png?v=11"
+                alt="CODE 1.618"
                 fill
                 className="object-contain object-left relative z-10 drop-shadow-[0_0_12px_rgba(255,255,255,0.15)] group-hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all duration-500"
                 priority
@@ -271,16 +292,16 @@ export function BannerSection() {
               "max-lg:[--banner-text-shadow:0_1px_0_rgba(255,255,255,0.95),0_0_18px_rgba(250,250,250,0.9),0_0_1px_rgba(0,0,0,0.12)] max-lg:[&_h1]:[text-shadow:var(--banner-text-shadow)] max-lg:[&_p]:[text-shadow:var(--banner-text-shadow)] max-lg:[&_.font-matrix]:[text-shadow:var(--banner-text-shadow)] max-lg:[&_.font-akony]:[text-shadow:var(--banner-text-shadow)]"
           )}
         >
-          <div className="relative z-[1] mb-3 flex min-w-0 items-end gap-2.5 sm:mb-4 sm:gap-4">
-            <div className="flex shrink-0 flex-col items-center gap-2 pb-0.5 pt-0 sm:pb-1.5 sm:pt-0">
+          <div className="relative z-[1] mb-4 flex min-w-0 flex-col gap-2 sm:mb-5 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-2.5">
               <button
                 type="button"
                 onClick={goNext}
-                className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center transition-colors"
+                className="flex h-6 w-6 items-center justify-center transition-colors sm:h-7 sm:w-7"
                 style={{ border: "1px solid var(--border)" }}
                 aria-label="Следующий слайд баннера"
               >
-                <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-[1px]" style={{ fill: "var(--text)" }}>
+                <svg viewBox="0 0 24 24" className="ml-[1px] h-2.5 w-2.5 sm:h-3 sm:w-3" style={{ fill: "var(--text)" }}>
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </button>
@@ -291,7 +312,7 @@ export function BannerSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="font-matrix text-[10px] sm:text-[11px] tracking-[0.15em]"
+                  className="font-matrix text-[10px] tracking-[0.15em] sm:text-[11px]"
                   style={{ color: "var(--text-subtle)" }}
                 >
                   {active.num}
@@ -299,7 +320,12 @@ export function BannerSection() {
               </AnimatePresence>
             </div>
 
-            <div className="min-w-0 flex-1">
+            <div ref={boxRef} className="relative min-w-0 overflow-hidden">
+              <span
+                ref={measureRef}
+                  className="pointer-events-none invisible absolute left-0 top-0 font-heading font-semibold leading-[0.92] tracking-[-0.02em] whitespace-nowrap"
+                aria-hidden
+              />
               <AnimatePresence mode="wait">
                 <motion.h1
                   key={active.title}
@@ -307,8 +333,8 @@ export function BannerSection() {
                   initial="hidden"
                   animate="visible"
                   exit="exit"
-                  className={BANNER_GHOST_MEASURE_CLASS}
-                  style={{ color: "var(--text)" }}
+                  className={BANNER_TITLE_CLASS}
+                  style={titleFitStyle}
                 >
                   {active.title}
                 </motion.h1>
@@ -320,8 +346,8 @@ export function BannerSection() {
                   initial="hidden"
                   animate="visible"
                   exit="exit"
-                  className={cn(BANNER_GHOST_MEASURE_CLASS, "mt-0.5 block w-full min-w-0 sm:mt-1")}
-                  style={{ color: "var(--text)" }}
+                  className={cn(BANNER_TITLE_CLASS, "mt-0.5 sm:mt-1")}
+                  style={titleFitStyle}
                 >
                   {active.titleGhost}
                 </motion.p>
@@ -333,7 +359,7 @@ export function BannerSection() {
                   initial="hidden"
                   animate="visible"
                   exit="exit"
-                  className="mt-1.5 font-matrix uppercase tracking-[0.15em] text-[clamp(0.58rem,1.85vw,0.78rem)] sm:mt-2 sm:text-[clamp(0.62rem,1.45vw,0.82rem)] md:text-[0.88rem]"
+                  className="mt-1.5 font-matrix tracking-[0.02em] text-[clamp(0.58rem,1.85vw,0.78rem)] sm:mt-2 sm:text-[clamp(0.62rem,1.45vw,0.82rem)] md:text-[0.88rem]"
                   style={{ color: "var(--text-subtle)" }}
                 >
                   {active.subtitle}
@@ -365,7 +391,7 @@ export function BannerSection() {
                       style={{ backgroundColor: "var(--border)" }}
                     />
                     <p
-                      className="font-matrix uppercase leading-relaxed tracking-[0.08em] text-[clamp(0.62rem,1.7vw,0.75rem)] sm:text-[0.75rem] sm:tracking-[0.1em] md:text-[0.8125rem]"
+                      className="font-matrix leading-relaxed tracking-[0.01em] text-[clamp(0.62rem,1.7vw,0.75rem)] sm:text-[0.75rem] md:text-[0.875rem]"
                       style={{ color: "var(--text-muted)" }}
                     >
                       {line}

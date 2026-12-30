@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/constants";
+import { PORTFOLIO_NOINDEX_ROBOTS } from "@/lib/portfolio-seo";
 import { isPortfolioSectorId } from "@/lib/portfolio-sectors";
 import { PortfolioPageContent } from "./content";
 
 export const metadata: Metadata = {
   title: `Портфолио — реализованные проекты`,
-  description: `Реализованные проекты ${SITE_NAME}: электромонтаж, умный дом, видеонаблюдение, акустика для ресторанов, офисов и квартир.`,
+  description: `Реализованные проекты ${SITE_NAME}.`,
   alternates: { canonical: "/portfolio" },
+  robots: PORTFOLIO_NOINDEX_ROBOTS,
 };
 
 function parseSectorParam(raw: string | string[] | undefined): string | undefined {

@@ -106,7 +106,7 @@ function PaleocontactSection() {
           preload="auto"
           aria-hidden
         >
-          <source src="/videos/ancient-paleo.mp4" type="video/mp4" />
+          <source src="/studio/videos/ancient-paleo.mp4" type="video/mp4" />
         </video>
         <div
           className="pointer-events-none absolute inset-0 z-[1]"

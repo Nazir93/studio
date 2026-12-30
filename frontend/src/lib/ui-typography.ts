@@ -1,7 +1,7 @@
 /**
  * JetBrains Mono (`font-matrix` / Tailwind `font-body`) — самохост в `globals.css` (@fontsource), навигация в шапке и основной текст страниц.
- * AKONY — класс `font-heading` только на **одном главном h1** страницы (герой, титул раздела).
- * Все h2 и остальной UI — `font-body` / `font-matrix` (см. константы ниже).
+ * Unbounded (`font-heading`) — заголовки и подзаголовки, как в академии.
+ * AKONY (`font-akony`) — кнопки в духе баннера. Остальной UI — `font-body` / `font-matrix`.
  */
 
 /** Пункты верхнего меню, боковая «Обсудить проект», навигация на welcome-баннере */
@@ -20,13 +20,13 @@ export const FONT_UI_MONO_CTA =
 export const FONT_UI_MONO_CTA_LARGE =
   "font-matrix font-normal text-lg sm:text-2xl md:text-3xl lg:text-4xl uppercase tracking-[0.06em] sm:tracking-[0.08em]";
 
-/** Крупная CTA — AKONY, в духе заголовков баннера */
+/** Крупная CTA — тот же Montserrat, что у кнопок биржи */
 export const FONT_UI_AKONY_CTA_LARGE =
-  "font-akony font-normal text-[clamp(1.35rem,3.8vw,2.85rem)] uppercase tracking-[0.04em] sm:tracking-[0.07em] leading-[1.02]";
+  "font-semibold text-[clamp(1.35rem,3.8vw,2.85rem)] tracking-[-0.01em] leading-[1.02]";
 
 /** Компактная CTA в меню / вторичные кнопки */
 export const FONT_UI_AKONY_CTA =
-  "font-akony font-normal text-[13px] sm:text-sm md:text-base uppercase tracking-[0.1em]";
+  "font-semibold text-[15px] tracking-[-0.01em]";
 
 /** Подпункты меню — моноширинный, но без капса (длинные названия услуг) */
 export const FONT_UI_MONO_MENU_BODY =

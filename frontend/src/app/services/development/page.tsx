@@ -6,7 +6,7 @@ const SERVICE_NAME = "Разработка программного обеспе
 const SERVICE_SLUG = "/services/development";
 
 export const metadata: Metadata = {
-  title: `${SERVICE_NAME} — приложения и веб-сервисы | ${SITE_NAME}`,
+  title: `${SERVICE_NAME} — приложения и веб-сервисы`,
   description: `Заказная разработка: Frontend, Backend, iOS, Android, API. Приложения и веб-сервисы со множеством интеграций. 300+ реализованных проектов для крупного бизнеса.`,
   keywords: [
     "разработка на заказ",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     SITE_NAME,
   ],
   openGraph: {
-    title: `${SERVICE_NAME} | ${SITE_NAME}`,
+    title: `${SERVICE_NAME}`,
     description: `Frontend, Backend, iOS, Android, API. 300+ проектов, middle+ квалификация. Сбер, МТС и другие крупные бренды уже с нами.`,
     type: "website",
     url: `${SITE_URL}${SERVICE_SLUG}`,

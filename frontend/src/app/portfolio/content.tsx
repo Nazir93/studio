@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import { getPortfolioCasesNewestFirst } from "@/lib/portfolio-data";
+import { useMergedPortfolioCases } from "@/lib/use-merged-portfolio";
 import { PortfolioSplit } from "@/components/portfolio/portfolio-split";
 import { PortfolioSectorTabs } from "@/components/portfolio/portfolio-sector-tabs";
 import type { PortfolioSectorId } from "@/lib/portfolio-sectors";
@@ -16,11 +16,11 @@ type Props = {
 };
 
 export function PortfolioPageContent({ activeSector }: Props) {
+  const all = useMergedPortfolioCases();
   const filteredProjects = useMemo(() => {
-    const all = getPortfolioCasesNewestFirst();
     if (!activeSector) return all;
     return all.filter((p) => p.sector === activeSector);
-  }, [activeSector]);
+  }, [activeSector, all]);
 
   const [visibleCount, setVisibleCount] = useState(CASES_PAGE_SIZE);
 
@@ -36,8 +36,20 @@ export function PortfolioPageContent({ activeSector }: Props) {
   const hasMore = filteredProjects.length > visibleCount;
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28" style={{ backgroundColor: "var(--bg)" }}>
+    <section
+      data-nosnippet
+      className="relative pt-32 pb-20 md:pt-40 md:pb-28"
+      style={{ backgroundColor: "var(--bg)" }}
+    >
       <div className="container relative z-10 mx-auto">
+        <p
+          className="mb-8 max-w-3xl border-l-2 pl-3 font-matrix text-[9px] uppercase leading-relaxed tracking-[0.14em] sm:text-[10px]"
+          style={{ borderColor: "var(--border)", color: "var(--text-subtle)" }}
+          role="note"
+        >
+          Портфолио CODE 1.618: кейсы нашей разработки. Страницы не являются
+          официальными сайтами клиентов, банков или платёжных сервисов.
+        </p>
         <CasesVideoTitle />
 
         <div className="font-montserrat text-[15px] leading-normal antialiased sm:text-[15px] md:text-base">

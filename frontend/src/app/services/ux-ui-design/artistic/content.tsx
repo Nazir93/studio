@@ -808,7 +808,7 @@ function PointillismSection() {
         <div className="relative overflow-hidden rounded-lg border border-neutral-200/80 bg-[#f7f4ee] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
           <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white/50 px-4 py-2.5">
             <span className="font-matrix text-[9px] uppercase tracking-[0.3em] text-neutral-400">canvas · study</span>
-            <span className="font-matrix text-[9px] uppercase tracking-[0.2em] text-neutral-400">CODE1618</span>
+            <span className="font-matrix text-[9px] uppercase tracking-[0.2em] text-neutral-400">CODE 1.618</span>
           </div>
           <canvas ref={canvasRef} className="block h-auto w-full touch-none" />
         </div>

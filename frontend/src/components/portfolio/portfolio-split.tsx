@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { PortfolioCase } from "@/lib/portfolio-data";
+import { withBasePath } from "@/lib/base-path";
 import { ArrowUpRight } from "lucide-react";
 
 type Props = {
@@ -45,6 +46,8 @@ function PreviewVideo({
     return () => io.disconnect();
   }, [src]);
 
+  const resolved = withBasePath(src);
+  const resolvedPoster = poster ? withBasePath(poster) : undefined;
   return (
     <video
       ref={ref}
@@ -52,14 +55,14 @@ function PreviewVideo({
         videoClassName ??
         "block h-auto w-full bg-black object-cover object-top"
       }
-      poster={poster}
+      poster={resolvedPoster}
       muted
       playsInline
       loop
       preload="metadata"
       aria-label={label}
     >
-      <source src={src} type={videoMime(src)} />
+      <source src={resolved} type={videoMime(resolved)} />
     </video>
   );
 }
@@ -96,7 +99,7 @@ function BrowserPreviewStack({
         ) : imageSrc ? (
           // eslint-disable-next-line @next/next/no-img-element -- пути из /public, разные DPR
           <img
-            src={imageSrc}
+            src={withBasePath(imageSrc)}
             alt=""
             className="block h-auto w-full object-cover object-top"
             loading="lazy"
@@ -217,7 +220,7 @@ function CaseRowMobile({ project: p }: { project: PortfolioCase }) {
         </div>
       ) : img ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={img} alt="" className="mb-3 mt-4 aspect-video w-full object-cover object-top" loading="lazy" />
+        <img src={withBasePath(img)} alt="" className="mb-3 mt-4 aspect-video w-full object-cover object-top" loading="lazy" />
       ) : null}
       <p className="mt-2 line-clamp-3 font-montserrat text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
         {p.shortDescription}

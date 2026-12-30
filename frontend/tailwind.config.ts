@@ -35,8 +35,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        /** AKONY — только заголовки и акцентные цифры */
-        heading: ["var(--font-main)", "sans-serif"],
+        /** Unbounded — заголовки, как в академии */
+        heading: ["var(--font-main)", "system-ui", "sans-serif"],
         /** Основной текст страниц — JetBrains Mono, как пункты меню в шапке */
         body: ["var(--font-matrix)", "'Courier New'", "monospace"],
         /** Inter — редкие блоки, где нужен гротеск (подключён в layout как --font-body) */
@@ -45,7 +45,9 @@ const config: Config = {
         /** Портфолио: основной текст кейсов */
         montserrat: ["var(--font-montserrat)", "ui-sans-serif", "system-ui", "sans-serif"],
         blackops: ["var(--font-blackops)", "sans-serif"],
-        akony: ["var(--font-main)", "sans-serif"],
+        akony: ["var(--font-akony)", "sans-serif"],
+        /** Unbounded — как заголовки академии (.h-big) */
+        unbounded: ["var(--font-main)", "system-ui", "sans-serif"],
         metallord: ["var(--font-metallord)", "sans-serif"],
         redmolot: ["var(--font-redmolot)", "sans-serif"],
         graffiti: ["var(--font-graffiti)", "cursive"],

@@ -13,14 +13,14 @@ export function userFacingTelegramHint(
   telegramDescription?: string
 ): string | undefined {
   if (reason === "missing_env") {
-    return "Не заданы токен или chat_id в коде (frontend/src/lib/telegram.ts).";
+    return "Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID.";
   }
   if (reason === "network") {
     return "Сервер не достучался до api.telegram.org (сеть, фаервол, блокировка). Проверьте с VPS: curl -sI https://api.telegram.org";
   }
   const d = (telegramDescription ?? "").toLowerCase();
   if (d.includes("unauthorized")) {
-    return "Токен бота недействителен — обновите TELEGRAM_BOT_TOKEN в telegram.ts или выпустите новый в @BotFather.";
+    return "Токен бота недействителен — обновите TELEGRAM_BOT_TOKEN или выпустите новый в @BotFather.";
   }
   if (d.includes("chat not found")) return "Неверный chat_id или диалог с ботом не открыт — откройте бота и нажмите /start.";
   if (d.includes("bot was blocked")) return "Пользователь заблокировал бота — используйте другой chat_id или группу.";
@@ -29,20 +29,13 @@ export function userFacingTelegramHint(
   return undefined;
 }
 
-/**
- * Токен и chat_id задаются только здесь (process.env не используется).
- * После смены — деплой и `npm run build` на сервере.
- */
-const TELEGRAM_BOT_TOKEN = "8765604434:AAFHbAIr7EKg3VCMs5gGbIPYcKX9MOjcDh0";
-const TELEGRAM_CHAT_ID = "-1002163952214";
-
 /** Доставка в Telegram; при ошибке смотрите telegramDescription и логи сервера */
 export async function sendTelegramNotification(message: string): Promise<TelegramSendResult> {
-  const botToken = TELEGRAM_BOT_TOKEN;
-  const chatId = TELEGRAM_CHAT_ID;
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim() ?? "";
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim() ?? "";
 
   if (!botToken || !chatId) {
-    console.warn("[TELEGRAM] Нет токена или chat_id в telegram.ts");
+    console.warn("[TELEGRAM] Нет TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID");
     return { ok: false, reason: "missing_env" };
   }
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { getAllBlogSlugs } from "@/lib/blog-data";
-import { getBlogPostBySlug } from "@/lib/i18n/localize-blog";
+import { loadStudioBlogPost } from "@/lib/cms-blog";
 import { BlogArticle } from "@/components/blog/blog-article";
 
 interface Props {
@@ -13,12 +13,12 @@ export function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getBlogPostBySlug(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await loadStudioBlogPost(params.slug);
   if (!post) return { title: "Не найдено" };
   const path = `/blog/${post.slug}`;
   return {
-    title: `${post.title} | Блог ${SITE_NAME}`,
+    title: `${post.title} | Блог`,
     description: post.excerpt,
     alternates: { canonical: path },
     openGraph: {
@@ -30,8 +30,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function BlogPostPage({ params }: Props) {
-  const post = getBlogPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const post = await loadStudioBlogPost(params.slug);
   if (!post) notFound();
   return <BlogArticle post={post} />;
 }

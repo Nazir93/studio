@@ -46,6 +46,15 @@ export const enMessages = {
     contactUs: "Contact us",
     home: "Home",
     academy: "Academy",
+    exchange: "Exchange",
+    freelance: "Freelance",
+    marketplace: "Marketplace",
+    brand: "CODE 1.618",
+    courses: "Courses",
+    learning: "Learning",
+    library: "Library",
+    cabinet: "Cabinet",
+    studio: "Studio",
   },
   sectors: {
     "web-services": "Web services",
@@ -124,8 +133,8 @@ export const enMessages = {
       slides: [
         {
           num: "01",
-          title: "WEB",
-          titleGhost: "DEVELOPMENT",
+          title: "Web",
+          titleGhost: "development",
           subtitle: "[ WEB DEVELOPMENT ]",
           tab: "Development",
           href: "/services/development",
@@ -140,8 +149,8 @@ export const enMessages = {
         },
         {
           num: "02",
-          title: "UI/UX",
-          titleGhost: "DESIGN",
+          title: "Interface",
+          titleGhost: "design",
           subtitle: "[ UI/UX DESIGN ]",
           tab: "Design",
           href: "/services/ux-ui-design",
@@ -157,7 +166,7 @@ export const enMessages = {
         {
           num: "03",
           title: "AI",
-          titleGhost: "SOLUTIONS",
+          titleGhost: "solutions",
           subtitle: "[ AI SOLUTIONS ]",
           tab: "AI solutions",
           href: "/services/ai-automation",
@@ -172,8 +181,8 @@ export const enMessages = {
         },
         {
           num: "04",
-          title: "GROWTH",
-          titleGhost: "& ADS",
+          title: "Ads",
+          titleGhost: "and growth",
           subtitle: "[ ADVERTISING ]",
           tab: "Advertising",
           href: "/services/advertising",

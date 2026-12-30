@@ -15,6 +15,7 @@ import {
   lightNeonTitleChar,
 } from "@/lib/tape-hover-visual";
 import { TapeTitleLineSegments } from "@/lib/tape-title-chars";
+import { withBasePath } from "@/lib/base-path";
 
 interface TapeItem {
   title: string;
@@ -29,7 +30,7 @@ interface TapeItem {
   hoverLine: string;
 }
 
-const V = "/videos/capabilities";
+const V = withBasePath("/videos/capabilities");
 
 const I: Record<string, TapeItem> = {
   web:       { title: "Веб-сервисы",          subtitle: "Full stack",     desc: "Сайты, лендинги, порталы и SaaS-платформы. React, Next.js, Node — полный цикл от прототипа до продакшена.", tags: ["React", "Next.js", "Node"], href: "/services/development", image: null, video: `${V}/hover-web.mp4`, hoverLine: "От лендинга до SaaS — один контур разработки." },
@@ -118,10 +119,10 @@ function flattenTapeItemsUnique(columns: Column[]): TapeItem[] {
 }
 
 function TapeStackCard(item: TapeItem) {
-  const titleLines = item.title.split("\n");
+  const title = item.title.replace(/\n/g, " ");
   return (
     <a
-      href={item.href}
+      href={withBasePath(item.href)}
       data-cursor-word="смотреть"
       className="block border-b px-4 py-5 transition-opacity active:opacity-90 last:border-b-0"
       style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}
@@ -133,14 +134,10 @@ function TapeStackCard(item: TapeItem) {
         {item.subtitle}
       </p>
       <h3
-        className="font-akony mt-2 text-[0.95rem] uppercase leading-snug tracking-[0.06em] text-pretty [hyphens:none] sm:text-[1.05rem] sm:leading-tight sm:tracking-[0.07em] md:text-lg"
+        className="font-akony mt-2 whitespace-nowrap text-[0.95rem] uppercase leading-snug tracking-[0.06em] [hyphens:none] max-[339px]:tracking-[0.02em] sm:text-[1.05rem] sm:leading-tight sm:tracking-[0.07em] md:text-lg"
         style={{ color: "var(--text)" }}
       >
-        {titleLines.map((line, i) => (
-          <span key={i} className="block">
-            {line}
-          </span>
-        ))}
+        {title}
       </h3>
       <p
         className="mt-3 font-body text-xs leading-relaxed text-pretty [overflow-wrap:break-word] [word-break:normal] [hyphens:none] sm:text-[13px]"
@@ -332,7 +329,7 @@ function TapeCell({
 
   return (
     <a
-      href={href}
+      href={withBasePath(href)}
       className="group relative flex shrink-0 flex-col overflow-hidden transition-colors"
       style={{ aspectRatio: "9 / 13", backgroundColor: "var(--bg)" }}
       onMouseEnter={() => setHovered(true)}
@@ -644,7 +641,7 @@ export function CapabilitiesTapeSection() {
       {/* Разделитель секции */}
       <div
         ref={stickyHeaderRef}
-        className="sticky top-0 z-[40] flex items-center justify-between px-4 py-3 md:px-6 md:py-3.5"
+        className="studio-section-bar sticky z-30 flex items-center justify-between px-4 py-3 md:px-6 md:py-3.5"
         style={{ backgroundColor: "var(--bg)", borderBottom: "1px solid var(--border)" }}
       >
         <div className="flex min-w-0 flex-wrap items-baseline gap-2 md:gap-4">

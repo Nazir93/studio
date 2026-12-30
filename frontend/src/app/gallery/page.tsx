@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/constants";
 import { GalleryContent } from "./content";
 
 export const metadata: Metadata = {
-  title: `Галерея дизайна | ${SITE_NAME}`,
+  title: `Галерея дизайна`,
   description:
     "Интерактивные демо-страницы: посмотрите, как мы делаем дизайн. Каждая страница — отдельный визуальный опыт.",
   alternates: { canonical: "/gallery" },

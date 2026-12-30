@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { getAllExpertiseSlugs, getExpertiseBySlug } from "@/lib/expertise-data";
 import { ExpertiseArticle } from "@/components/expertise/expertise-article";
 
@@ -17,11 +17,11 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!page) return { title: "Не найдено" };
   const url = `${SITE_URL}/expertise/${page.slug}`;
   return {
-    title: `${page.title} — ${page.subtitle} | ${SITE_NAME}`,
+    title: `${page.title} — ${page.subtitle}`,
     description: page.lede,
     alternates: { canonical: `/expertise/${page.slug}` },
     openGraph: {
-      title: `${page.title} | ${SITE_NAME}`,
+      title: `${page.title}`,
       description: page.lede,
       type: "website",
       url,

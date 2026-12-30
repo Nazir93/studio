@@ -6,6 +6,8 @@ import { Link } from "@/lib/i18n/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PortfolioCase, getPortfolioCases } from "@/lib/portfolio-data";
+import { useMergedPortfolioCases } from "@/lib/use-merged-portfolio";
+import { withBasePath } from "@/lib/base-path";
 import { useLocale, useMessages } from "@/lib/i18n/locale-context";
 
 /** Кейсы: контент на всю ширину экрана с полями (без max-width у container) */
@@ -81,7 +83,7 @@ function PortfolioLightboxOverlay({
       </button>
       {/* eslint-disable-next-line @next/next/no-img-element -- тот же URL что в /public, без ограничения по DPR */}
       <img
-        src={src}
+        src={withBasePath(src)}
         alt={alt}
         className="max-h-[min(100dvh,100vh)] max-w-[100vw] w-auto object-contain"
         onClick={(e) => e.stopPropagation()}
@@ -112,10 +114,11 @@ function PortfolioRasterImg({
 
   const openLightbox = () => setLightboxOpen(true);
 
+  const resolvedSrc = withBasePath(src);
   const imgEl = (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       className={cn("block h-auto w-full max-w-full min-w-0", className)}
       fetchPriority={fetchPriority}
@@ -152,7 +155,7 @@ function PortfolioRasterImg({
       </div>
       {lightbox && lightboxOpen && typeof document !== "undefined"
         ? createPortal(
-            <PortfolioLightboxOverlay src={src} alt={alt} onClose={() => setLightboxOpen(false)} />,
+            <PortfolioLightboxOverlay src={resolvedSrc} alt={alt} onClose={() => setLightboxOpen(false)} />,
             document.body
           )
         : null}
@@ -301,8 +304,8 @@ function HeroCaseVideo({
         style={{ backgroundColor: "var(--bg)" }}
       >
         <video
-          src={src}
-          poster={poster}
+          src={withBasePath(src)}
+          poster={poster ? withBasePath(poster) : undefined}
           className="absolute inset-0 z-[1] h-full w-full object-contain object-center"
           style={{ backgroundColor: "var(--bg)" }}
           muted
@@ -553,13 +556,18 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
     setHeroVisible(true);
   }, []);
 
-  const portfolioCases = getPortfolioCases(locale);
+  const mergedCases = useMergedPortfolioCases();
+  const portfolioCases =
+    mergedCases.length > 0 ? mergedCases : getPortfolioCases(locale);
   const currentIndex = portfolioCases.findIndex((c) => c.id === project.id);
   const prevCase = currentIndex > 0 ? portfolioCases[currentIndex - 1] : null;
   const nextCase = currentIndex < portfolioCases.length - 1 ? portfolioCases[currentIndex + 1] : null;
 
   return (
-    <article className="font-montserrat text-[15px] leading-normal antialiased md:text-base">
+    <article
+      data-nosnippet
+      className="font-montserrat text-[15px] leading-normal antialiased md:text-base"
+    >
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20" style={{ backgroundColor: "var(--bg)" }}>
         <div className={CASE_FULL_WIDTH}>
@@ -573,18 +581,26 @@ export function CaseContent({ project }: { project: PortfolioCase }) {
           >
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] mb-10 transition-colors duration-200 hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] mb-6 transition-colors duration-200 hover:text-[var(--accent)]"
               style={{ color: "var(--text-muted)" }}
             >
               <ArrowLeft size={14} />
               {t.back}
             </Link>
+            <p
+              className="mb-10 max-w-3xl border-l-2 pl-3 font-matrix text-[9px] uppercase leading-relaxed tracking-[0.14em] sm:text-[10px]"
+              style={{ borderColor: "var(--border)", color: "var(--text-subtle)" }}
+              role="note"
+            >
+              Кейс студии CODE 1.618 — описание нашей работы для портфолио. Это не
+              официальный сайт бренда/клиента, не банк и не платёжный сервис.
+            </p>
           </div>
 
           {/* Title row */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
             <h1
-              className="font-heading text-[clamp(0.95rem,4vw,1.45rem)] sm:text-[clamp(1.15rem,3.4vw,1.62rem)] md:text-[clamp(1.3rem,2.75vw,1.62rem)] lg:text-[clamp(1.35rem,2.1vw,1.68rem)] xl:text-[clamp(1.38rem,1.7vw,1.75rem)] leading-[1.06] tracking-tight transition-all duration-1000 ease-out"
+              className="font-heading text-[clamp(0.82rem,3.2vw,1.15rem)] sm:text-[clamp(0.95rem,2.8vw,1.28rem)] md:text-[clamp(1.05rem,2.2vw,1.32rem)] lg:text-[clamp(1.1rem,1.8vw,1.38rem)] xl:text-[clamp(1.12rem,1.4vw,1.42rem)] leading-[1.12] tracking-tight transition-all duration-1000 ease-out"
               style={{
                 color: "var(--text)",
                 opacity: heroVisible ? 1 : 0,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE } from "@/lib/i18n/config";
+import { shouldNoindexPortfolioPath } from "@/lib/portfolio-seo";
 
 function stripEnPrefix(pathname: string): string | null {
   if (pathname === "/en") return "/";
@@ -34,6 +35,15 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next();
   response.headers.set("x-locale", DEFAULT_LOCALE);
   response.cookies.set(LOCALE_COOKIE, DEFAULT_LOCALE, { path: "/", sameSite: "lax" });
+
+  // Demo / mock cases stay out of search; the three own projects may be indexed.
+  if (shouldNoindexPortfolioPath(pathname)) {
+    response.headers.set(
+      "X-Robots-Tag",
+      "noindex, nofollow, noarchive, nosnippet, noimageindex",
+    );
+  }
+
   return response;
 }
 

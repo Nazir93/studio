@@ -3,7 +3,7 @@ import { SITE_NAME, CITY } from "@/lib/constants";
 import { PricePageContent } from "./content";
 
 export const metadata: Metadata = {
-  title: `Прайс — ставки на разработку и дизайн${CITY ? ` в ${CITY}` : ""} | ${SITE_NAME}`,
+  title: `Прайс — ставки на разработку и дизайн${CITY ? ` в ${CITY}` : ""}`,
   description: `Ориентировочные ставки студии ${SITE_NAME}: аналитика, UX/UI, разработка, тестирование. Итоговая смета — после согласования ТЗ.`,
   alternates: { canonical: "/price" },
 };

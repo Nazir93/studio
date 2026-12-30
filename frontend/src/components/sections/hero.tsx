@@ -180,7 +180,7 @@ export function HeroSection() {
                     className="font-matrix text-[clamp(2.5rem,10vw,9rem)] font-bold leading-[0.85] text-center whitespace-nowrap opacity-[0.06] max-w-full px-2"
                     style={{ color: HERO.text }}
                   >
-                    CODE1618
+                    CODE 1.618
                   </h2>
                 </div>
 
@@ -285,7 +285,7 @@ export function HeroSection() {
               className="font-matrix text-[clamp(2.5rem,12vw,3.75rem)] font-bold leading-[0.85] text-center whitespace-nowrap opacity-[0.07] max-w-full px-2"
               style={{ color: HERO.text }}
             >
-              CODE1618
+              CODE 1.618
             </h2>
           </div>
 

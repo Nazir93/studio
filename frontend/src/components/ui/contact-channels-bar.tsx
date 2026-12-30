@@ -60,8 +60,8 @@ export function ContactChannelsBar({ className, showContactsPageLink = true }: P
         rel="noopener noreferrer"
         className={btnClass}
         style={{ borderColor: "var(--border)", color: "var(--text)" }}
-        aria-label="Telegram @code_1618"
-        title="Telegram @code_1618"
+        aria-label="Telegram @academy_ii"
+        title="Telegram @academy_ii"
       >
         <Send size={16} className="sm:h-[18px] sm:w-[18px]" strokeWidth={1.75} />
       </a>

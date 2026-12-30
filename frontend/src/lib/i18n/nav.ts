@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import type { NavItem, NavSection } from "@/lib/nav-config";
 import { PORTFOLIO_SECTORS } from "@/lib/portfolio-sectors";
+import { ACADEMY_URL } from "@/lib/constants";
 
 export function getHeaderTopLinks(locale: Locale): NavItem[] {
   const n = getMessages(locale).nav;
@@ -9,8 +10,9 @@ export function getHeaderTopLinks(locale: Locale): NavItem[] {
     { href: "/portfolio", label: n.portfolio },
     { href: "/services", label: n.services },
     { href: "/services/ai-automation", label: n.aiAutomation },
-    { href: "/blog", label: n.blog },
+    { href: `${ACADEMY_URL}/news`, label: n.blog },
     { href: "/contacts", label: n.contacts },
+    { href: ACADEMY_URL, label: n.academy },
   ];
 }
 
@@ -50,7 +52,13 @@ export function getNavSections(locale: Locale): NavSection[] {
     },
     {
       label: n.blog,
-      items: [{ href: "/blog", label: n.blogStudio }],
+      items: [{ href: `${ACADEMY_URL}/news`, label: n.blogStudio }],
+    },
+    {
+      label: n.brand,
+      items: [
+        { href: ACADEMY_URL, label: n.academy },
+      ],
     },
     {
       label: "Связь",
