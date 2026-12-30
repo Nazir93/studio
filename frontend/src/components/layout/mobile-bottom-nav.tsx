@@ -117,7 +117,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const router = useRouter();
   const nav = useMessages().nav;
-  const locale = useLocale();
+  const { locale } = useLocale();
   const { collapsed, expand } = useDockCollapseOnScroll();
   const refract = useLiquidRefraction();
   const navItems = useMemo<NavItem[]>(
