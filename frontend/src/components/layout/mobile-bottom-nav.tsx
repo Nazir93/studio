@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "reac
 import { FONT_UI_MONO_NAV } from "@/lib/ui-typography";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { useLocale, useMessages } from "@/lib/i18n/locale-context";
+import { useMessages } from "@/lib/i18n/locale-context";
 import { LiquidGlassFilter, useLiquidRefraction } from "@/components/liquid-glass";
 
 type NavItem = {
@@ -117,7 +117,6 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const router = useRouter();
   const nav = useMessages().nav;
-  const { locale } = useLocale();
   const { collapsed, expand } = useDockCollapseOnScroll();
   const refract = useLiquidRefraction();
   const navItems = useMemo<NavItem[]>(
@@ -148,7 +147,7 @@ export function MobileBottomNav() {
       {
         id: "ai",
         href: "/services/ai-automation",
-        label: locale === "en" ? "AI" : "ИИ",
+        label: "ИИ",
         icon: ICONS.ai,
         match: (path) => path.startsWith("/services/ai-automation"),
       },
@@ -164,7 +163,7 @@ export function MobileBottomNav() {
           path.startsWith("/brief/"),
       },
     ],
-    [locale, nav]
+    [nav]
   );
 
   useEffect(() => {
