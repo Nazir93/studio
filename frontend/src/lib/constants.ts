@@ -19,12 +19,12 @@ export const ACADEMY_URL =
 export const EXCHANGE_URL =
   process.env.NEXT_PUBLIC_EXCHANGE_URL ||
   (process.env.NODE_ENV === "production"
-    ? "https://work.code1618.net"
+    ? "https://code1618.net/work"
     : "http://localhost:3200");
 export const MARKETPLACE_URL =
   process.env.NEXT_PUBLIC_MARKETPLACE_URL ||
   (process.env.NODE_ENV === "production"
-    ? "https://market.code1618.net"
+    ? "https://code1618.net/market"
     : "http://localhost:3100");
 
 export const PHONE = "+7 917 704-18-93";
