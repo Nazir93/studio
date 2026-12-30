@@ -77,7 +77,9 @@ const nextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'self' https://web.telegram.org https://webk.telegram.org https://webz.telegram.org https://telegram.org; base-uri 'self'; form-action 'self'; object-src 'none'",
+              process.env.NODE_ENV === "development"
+                ? "frame-ancestors 'self' http://localhost:3300 http://127.0.0.1:3300 https://web.telegram.org https://webk.telegram.org https://webz.telegram.org https://telegram.org; base-uri 'self'; form-action 'self'; object-src 'none'"
+                : "frame-ancestors 'self' https://web.telegram.org https://webk.telegram.org https://webz.telegram.org https://telegram.org; base-uri 'self'; form-action 'self'; object-src 'none'",
           },
         ],
       },

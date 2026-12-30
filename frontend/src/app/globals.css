@@ -1684,6 +1684,10 @@ p.banner-hero-title,
 
 .brand-menu-mark {
   grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   color: #fff;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -1691,10 +1695,19 @@ p.banner-hero-title,
   text-decoration: none;
 }
 
+.brand-menu-mark img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
 @media (min-width: 768px) {
   .brand-menu-mark {
     grid-column: auto;
     flex-shrink: 0;
+    justify-content: flex-start;
     text-align: left;
   }
 }

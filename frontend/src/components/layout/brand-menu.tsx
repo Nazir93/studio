@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ACADEMY_URL,
   EXCHANGE_URL,
@@ -9,9 +11,12 @@ const ACADEMY_HREF =
   process.env.NEXT_PUBLIC_ACADEMY_URL?.trim() ||
   (process.env.NODE_ENV === "production" ? ACADEMY_URL : "http://127.0.0.1:3000");
 
-const HUB_HREF =
-  process.env.NEXT_PUBLIC_HUB_URL?.trim() ||
-  (process.env.NODE_ENV === "production" ? "" : "http://localhost:3300");
+const HUB_HREF = (() => {
+  const href =
+    process.env.NEXT_PUBLIC_HUB_URL?.trim() ||
+    (process.env.NODE_ENV === "production" ? "/hub/" : "http://localhost:3300");
+  return href.endsWith("/") ? href : `${href}/`;
+})();
 
 const LINKS = [
   { id: "academy", label: "Академия", href: ACADEMY_HREF },
@@ -23,13 +28,19 @@ const LINKS = [
 export function BrandMenu() {
   return (
     <nav aria-label="Продукты CODE 1.618" className="brand-menu">
-      {HUB_HREF ? (
-        <a className="brand-menu-mark" href={HUB_HREF} aria-label="Хаб CODE 1.618">
-          CODE 1.618
-        </a>
-      ) : (
-        <span className="brand-menu-mark">CODE 1.618</span>
-      )}
+      <a
+        className="brand-menu-mark"
+        href={HUB_HREF}
+        aria-label="Хаб CODE 1.618"
+        onClick={(event) => {
+          if (window.parent === window) return;
+          event.preventDefault();
+          window.parent.postMessage({ type: "code1618:hub" }, "*");
+        }}
+      >
+        <img src={withBasePath("/logo.png")} alt="" width={22} height={22} />
+        CODE 1.618
+      </a>
       <div className="brand-menu-links">
       {LINKS.map((item) => {
         const active = item.id === "studio";
